@@ -1,0 +1,244 @@
+﻿AppType=StandardJava
+Build1=Default,b4j.example
+Group=Default Group
+Library1=javaobject
+Library2=jcore
+Library3=jshell
+Library4=jsql
+NumberOfFiles=0
+NumberOfLibraries=4
+NumberOfModules=0
+Version=8.9
+@EndOfDesignText@
+#Region Copyright
+' Impressão de Etiquetas Pallet - Auto
+' Altor: Iranildo Cavalcante
+' Data: 12/08/2025
+' Copyright (C) 2021, Grupo Alyne Cosméticos
+#End Region
+
+'Non-UI application (console / server application)
+#Region Project Attributes 
+	#CommandLineArgs:
+	#MergeLibraries: True 
+	#AdditionalJar: mssql-jdbc-6.2.2.jre7.jar
+	#AdditionalJar: sqlite-jdbc-3.7.2
+	
+#End Region
+
+Sub Process_Globals
+	'Private fx As JFX
+	
+	Private versionName As String
+	Private config As Map
+	Private desenv As Boolean
+	
+	Private sqlMS As SQL
+	Public sqlite As SQL
+		
+	'Private fx As JFX
+	Private Timer1 As Timer
+	
+	Private txCod,txRef,txDescri,txMar,txQtdVol,txLot,txFab,txVal,txChv,txId As String
+
+End Sub
+
+Sub AppStart (Args() As String)
+	versionName = "25.250812.1"
+	desenv = False
+	
+	GetConfig
+	
+	'Conectando o sqlite
+	sqlite.InitializeSQLite(File.DirApp, "Etiquetas.db", True)
+	
+	GetData
+
+	' Configura Timer para rodar a cada 60 segundos
+	Timer1.Initialize("Timer1", 60000) ' 60.000 ms = 1 minuto
+	Timer1.Enabled = True
+End Sub
+
+Sub GetConfig
+	If File.Exists(File.DirApp, "etiquetas.ini") Then
+		config = File.ReadMap(File.DirApp, "etiquetas.ini")
+	Else
+		config.Initialize
+		config.Put("connSQLServerUrl", "jdbc:sqlserver://10.0.0.254\SQLSERVER2014;databaseName=SANKHYA_PROD;user=sankhya;password=********;")
+		config.Put("connSQLiteUrl", "jdbc:sqlite:./Etiquetas.db")
+		config.Put("printerShared", "\\localhost\imp4")
+		File.WriteMap(File.DirApp, "etiquetas.ini", config)
+	End If
+End Sub
+
+Sub GetData
+	Private cQuery As String
+	Private rsMs As ResultSet
+	Try
+		'MainForm.Title = "Impressão de Etiquetas - Versão: " & versionName	& " - [Atualizando...]"
+		GravarLog("Atualizando... " & versionName)
+		
+		' Conectando ao SQLServer
+		Private JdbcUrl As String = config.Get("connSQLServerUrl")
+		JdbcUrl = JdbcUrl.Replace("********", "cigel123")
+		If desenv Then JdbcUrl = JdbcUrl.Replace("SANKHYA_PROD", "SANKHYA_TEST")
+		sqlMS.Initialize("com.microsoft.sqlserver.jdbc.SQLServerDriver", JdbcUrl)
+		
+		'Selecionando os Produtos
+		cQuery = $"SELECT TOP 2 RPL.CODPROD, VOA.CODBARRA, PRO.DESCRPROD, PRO.MARCA
+						, convert(varchar(10),ITE.QTDNEG) as QTDNEG
+						, RPL.CONTROLE
+						, FORMAT(EST.DTFABRICACAO,'MM/yyyy') AS DTFAB
+						, FORMAT(DATEADD(year, 3, EST.DTFABRICACAO),'MM/yyyy') AS DTVAL
+						-- chave NUNOTA(8)+SEQ(2)+CODPROD(8)+LOTE(10)
+						, sankhya.STRZERO(ITE.NUNOTA,8)+sankhya.STRZERO(ITE.SEQUENCIA,2)+sankhya.STRZERO(ITE.CODPROD,8)+REPLICATE('0', 10 -LEN(ITE.CONTROLE))+RTrim(ITE.CONTROLE) AS CHAVE
+						, RPL.IDPALETE
+
+						 
+					FROM TGWRPL RPL 
+					JOIN TGFPRO PRO ON PRO.CODPROD = RPL.CODPROD
+					JOIN TGFITE ITE ON ITE.NUNOTA = RPL.AD_NUNOTA AND ITE.SEQUENCIA = RPL.AD_SEQUENCIA
+					LEFT JOIN TGFVOA VOA ON VOA.CODPROD = RPL.CODPROD AND VOA.CODVOL = 'PL' AND VOA.ATIVO = 'S'
+					LEFT JOIN TGFEST EST ON EST.CODPROD = RPL.CODPROD AND EST.CODLOCAL = 1090 AND RPL.CONTROLE = EST.CONTROLE
+					where IMPRESSO ='N'"$
+					
+		rsMs = sqlMS.ExecQuery(cQuery)
+		Do While rsMs.NextRow
+				
+			txCod 	 = "Cod: " & rsMs.GetString("CODBARRA")
+			txDescri = rsMs.GetString("DESCRPROD")
+			txMar    = rsMs.GetString("MARCA")
+			txQtdVol = "Quant.: "&rsMs.GetString("QTDNEG")
+			txLot    = "Lote: "&rsMs.GetString("CONTROLE")
+			txFab    = rsMs.GetString("DTFAB")
+			txVal    = rsMs.GetString("DTVAL")
+			txChv    = rsMs.GetString("CHAVE")
+			txId	 = rsMs.GetString("IDPALETE")
+				
+				
+			GravarLog("Código: "&txCod)
+			' envia eriquea para print.
+			 etiImprimir
+			 
+			Try
+				cQuery = "UPDATE TGWRPL SET IMPRESSO = 'S' WHERE IDPALETE = " & rsMs.GetString("IDPALETE")
+
+				Private JdbcUrl As String = config.Get("connSQLServerUrl")
+				JdbcUrl = JdbcUrl.Replace("********", "cigel123")
+				If desenv Then JdbcUrl = JdbcUrl.Replace("SANKHYA_PROD", "SANKHYA_TEST")
+		
+				sqlMS.Initialize("com.microsoft.sqlserver.jdbc.SQLServerDriver", JdbcUrl)
+		
+				sqlMS.ExecNonQuery(cQuery)
+				sqlMS.Close
+			Catch
+				Log(LastException.Message)
+			End Try
+			 
+		Loop
+		rsMs.Close
+		GravarLog("Impresso concuída com Sucesso!")
+		
+	Catch
+		GravarLog("Erro na Atualização: "& LastException.Message.Replace("cigel123","********"))
+		
+	End Try
+End Sub
+
+Sub Timer1_Tick
+	Try
+		GetData
+	Catch
+		GravarLog(LastException)
+	End Try
+End Sub
+
+Sub ImprimirEtiqueta(texto As String)
+	' Aqui você pode enviar diretamente para a impressora
+	' Exemplo simples usando comando do Windows (notepad /p)
+	Dim tmp As String = File.Combine(File.DirApp, "etiqueta.txt")
+	File.WriteString(File.DirApp, "etiqueta.txt", texto)
+    
+	Dim sh As Shell
+	sh.Initialize("sh", "cmd.exe", Array("/c", "notepad /p " & tmp))
+	sh.Run(-1)
+End Sub
+
+Sub etiImprimir
+	Private jo As JavaObject
+	Private os As JavaObject
+	Private ps As JavaObject
+	Private s As String
+	Try
+		os = jo.InitializeNewInstance("java.io.FileOutputStream", Array(config.Get("printerShared")))
+		ps = jo.InitializeNewInstance("java.io.PrintStream", Array(os))
+		s = GerarEtiqueta(True)
+		ps.RunMethod("println", Array(s))
+		ps.RunMethod("close", Null)
+	Catch
+		GravarLog(LastException.Message)
+	End Try
+End Sub
+
+Sub GerarEtiqueta(IsPrinter As Boolean) As String
+	
+	Private s As String
+	Private obs As String
+	Private descri() As String
+	Private descr As Map
+	Private i As Int
+	Try
+		'Validações
+		If txCod.Length = 0 Then
+			GravarLog("Informe um Produto Válido!")
+			Return Null
+		End If
+		If txRef = "<Referencia>" Then
+			GravarLog("Informe uma Unidade de Despacho!")
+			Return Null
+		End If
+		'Tratamentos
+		obs = txDescri
+		descri = Regex.Split( "\|", obs)
+		descr.Initialize
+		i = 1
+		For Each Item In descri
+			descr.Put(i, Item)
+			i = i + 1
+		Next
+		'Leiaute em ZPL
+		s = $"^XA"$
+		s = s & $"^CF0,100"$
+		s = s & $"^FO060,30^FD${txCod}^FS"$
+
+		s = s & $"^FX QrCod  ###########################"$
+		s = s & $"^FO600,50"$
+		s = s & $"^BQN,2,7"$
+		s = s & $"^FDQA,${txChv}^FS"$
+
+		s = s & $"^CF0,60"$
+		s = s & $"^FO060,160^FD${txQtdVol}^FS"$
+		s = s & $"^CF0,55"$
+		s = s & $"^FO060,250^FD${txLot}^FS"$
+
+		s = s & $"^FX Código Barras  ###########################"$
+		s = s & $"^BY4,2,130"$
+		s = s & $"^FO150,350^BC^FD${txRef}^FS"$
+
+		s = s & $"^XZ"$
+
+	Catch
+		GravarLog(LastException.Message)
+	End Try
+	Return s
+End Sub
+
+Sub GravarLog(mensagem As String)
+	DateTime.DateFormat = "yyyyMMddhhmmss"
+	Dim formattedDate As String = DateTime.Date(DateTime.Now)
+    Dim logFile As String = File.Combine(File.DirApp, "log.txt")
+    Dim out As OutputStream = File.OpenOutput(File.DirApp, "log.txt", True) ' True = Append
+	Dim logLinha As String = formattedDate & " - " & mensagem & CRLF
+    out.WriteBytes(logLinha.GetBytes("UTF8"), 0, logLinha.Length)
+    out.Close
+End Sub

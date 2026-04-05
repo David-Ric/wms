@@ -1,0 +1,63 @@
+USE [CIGEL_PROD]
+GO
+/****** Object:  StoredProcedure [sankhya].[AD_STP_INS_VOLUME]    Script Date: 17/12/2025 08:19:47 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- =============================================
+-- Author:		Iranildo Cavalcante
+-- Create date: 13/06/2026
+-- Description:	Stp incluir as etiquetas de volumes
+-- exec AD_STP_INS_VOLUME 762114, 4
+-- SELECT * FROM TGWREV WHERE NUNOTA = 762114
+-- DELETE FROM TGWREV WHERE NUNOTA = 762114
+-- =============================================
+ALTER PROCEDURE [sankhya].[AD_STP_INS_VOLUME] (@NUNOTA INT, @QTDVOL INT)
+AS
+BEGIN
+DECLARE 
+	@MSG CHAR(200),
+	@ERRMSG CHAR(200),
+	@SOLICITANTE CHAR(10)
+	, @IDREV  int = 0
+	, @NUSEP  int = 0
+	, @NUTAR  int = 0
+	, @i INT = 1 -- contador
+	   
+	SET NOCOUNT ON;
+
+	-- limpa etiquetas
+	DELETE FROM TGWREV WHERE NUNOTA = @NUNOTA
+
+	WHILE @i <= @QTDVOL
+	BEGIN
+		SET @IDREV = (SELECT MAX(ISNULL(IDREV,0))+1 FROM TGWREV)
+
+		INSERT INTO TGWREV (IDREV,NUSEPARACAO,NUNOTA,SEQETIQUETA,DHINC,CODUSUCONF) 
+		SELECT TOP 1 @IDREV, NUSEPARACAO, NUNOTA, @i, GETDATE(), AD_CODUSUCONF
+		FROM TGWSEP SEP
+		WHERE NUNOTA = @NUNOTA
+
+		-- Incrementa a variável
+		SET @i = @i + 1;
+	END
+	UPDATE TGFCAB 
+		SET QTDVOL = @QTDVOL
+	WHERE NUNOTA = @NUNOTA			
+    
+
+RETURN
+ERROR:
+	EXEC SANKHYA.SNK_ERROR @ERRMSG
+
+	SELECT @SOLICITANTE = program_name
+	FROM MASTER.DBO.SYSPROCESSES
+	WHERE SPID = @@SPID
+
+    IF (UPPER(@SOLICITANTE) LIKE 'MICROSOFT%') OR
+             (@SOLICITANTE = 'MS SQLEM') OR 
+             (@SOLICITANTE = 'MS SQL QUERY ANALYZER') OR
+		(UPPER(@SOLICITANTE) LIKE 'TOAD%')	 
+    ROLLBACK TRANSACTION
+END;

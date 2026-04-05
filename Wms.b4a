@@ -1,0 +1,870 @@
+﻿Build1=Default,b4a.Wms
+File1=actvConfEntrada.bal
+File10=logo.png
+File11=main.bal
+File2=actvConfProduto.bal
+File3=actvexpedicao.bal
+File4=actvexpeitem.bal
+File5=actvInventario.bal
+File6=actvInventarioProd.bal
+File7=actvSepaItem.bal
+File8=actvSepaProduto.bal
+File9=actvSeparacao.bal
+FileGroup1=Default Group
+FileGroup10=Default Group
+FileGroup11=Default Group
+FileGroup2=Default Group
+FileGroup3=Default Group
+FileGroup4=Default Group
+FileGroup5=Default Group
+FileGroup6=Default Group
+FileGroup7=Default Group
+FileGroup8=Default Group
+FileGroup9=Default Group
+Group=Default Group
+Library1=byteconverter
+Library10=okhttputils2
+Library11=qrcodereaderview
+Library12=runtimepermissions
+Library13=sql
+Library14=stringutils
+Library15=xmlsax
+Library2=contentresolver
+Library3=core
+Library4=dialogs
+Library5=id
+Library6=ime
+Library7=javaobject
+Library8=json
+Library9=okhttp
+ManifestCode='This code will be applied to the manifest file during compilation.~\n~'You do not need to modify it in most cases.~\n~'See this link for for more information: https://www.b4x.com/forum/showthread.php?p=78136~\n~' <uses-sdk android:minSdkVersion="5" />~\n~' <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="33"/>~\n~AddManifestText(~\n~<uses-sdk android:minSdkVersion="23"/>~\n~<supports-screens android:largeScreens="true" ~\n~    android:normalScreens="true" ~\n~    android:smallScreens="true" ~\n~    android:anyDensity="true"/>~\n~<uses-permission android:name="android.permission.CAMERA" />~\n~<uses-permission~\n~  android:name="android.permission.WRITE_EXTERNAL_STORAGE"~\n~  android:maxSdkVersion="29" android:targetSdkVersion="23" />	~\n~	)~\n~SetApplicationAttribute(android:icon, "@drawable/icon")~\n~SetApplicationAttribute(android:label, "$LABEL$")~\n~SetActivityAttribute(Main, android:theme, "@android:style/Theme.Black.NoTitleBar.Fullscreen")~\n~'End of default text.~\n~~\n~
+Module1=CustomListView
+Module10=modMenu
+Module11=modSepaItem
+Module12=modSepaProduto
+Module13=modSeparacao
+Module14=Sankhya
+Module15=Starter
+Module16=Xml2Map
+Module2=DbExplorerSP
+Module3=funcao
+Module4=modConfEntrada
+Module5=modConfEntrProduto
+Module6=modConferencia
+Module7=modConfItem
+Module8=modConfProduto
+Module9=modInventarioProd
+NumberOfFiles=11
+NumberOfLibraries=15
+NumberOfModules=16
+Version=13.4
+@EndOfDesignText@
+#Region  Project Attributes 
+	#ApplicationLabel: Wms
+	#VersionCode: 1
+	#VersionName: 25.1211.1 - Sankhya
+	'SupportedOrientations possible values: unspecified, landscape or portrait.
+	#SupportedOrientations: portrait
+	#CanInstallToExternalStorage: False
+#End Region
+
+#Region  Activity Attributes 
+	#FullScreen: True
+	#IncludeTitle: False
+	#BridgeLogger: True
+#End Region
+
+Sub Activity_Resume
+'	
+'	Dim jo As JavaObject
+'	jo = GetBAActivity
+'	Dim decorView As JavaObject = jo.RunMethodJO("getWindow", Null).RunMethod("getDecorView", Null)
+'
+'	Dim flags As Int
+'	flags = Bit.Or(0x00000400, 0x00000200) ' SYSTEM_UI_FLAG_LAYOUT_STABLE + LAYOUT_FULLSCREEN
+'	flags = Bit.Or(flags, 0x00001000) ' LAYOUT_HIDE_NAVIGATION
+'	flags = Bit.Or(flags, 0x00000100) ' FULLSCREEN
+'	flags = Bit.Or(flags, 0x00000002) ' HIDE_NAVIGATION
+'	flags = Bit.Or(flags, 0x00000004) ' IMMERSIVE_STICKY
+'
+'	decorView.RunMethod("setSystemUiVisibility", Array As Object(flags))
+'	
+End Sub
+
+Sub Activity_Pause (UserClosed As Boolean)
+End Sub
+
+Sub Process_Globals
+	'These global variables will be declared once when the application starts.
+	'These variables can be accessed from all modules.
+	Dim SQL1 As SQL
+	'Dim Vjsessionid_adm As String
+	Dim Vjsessionid As String
+	Dim SrvPort,Usuario,interno,codusu As String
+	Dim SankhyaXToken As String
+	Dim SankhyaClientId As String
+	Dim SankhyaClientSecret As String
+	Dim SankhyaAccessToken As String
+	Dim SankhyaTokenType As String
+	Dim SankhyaTokenExpiresAt As Long
+	Dim gSankhya As Sankhya
+	Dim AppMode As String
+	Dim IsMasterLogin As Boolean
+	Dim MasterRole As String
+	
+End Sub
+
+Sub Globals
+	'These global variables will be redeclared each time the activity is created.
+	'These variables can only be accessed from this module.
+
+	Private lblVersao As Label
+	Private ImageView1 As ImageView
+	Private lblBemVindo As Label
+	Dim fun As funcao
+	Private txtUsuario As EditText
+	Private txtSenha As EditText
+	Private btnAcessar As Button
+	Private btnConfig As Button
+	Private pnlConfig As Panel
+	Private rdoProd As RadioButton
+	Private rdoHomo As RadioButton
+
+	Private btnSalvar As Button
+	Private btnFechar As Button
+	Private txToken As EditText
+	Private txtClientId As EditText
+	Private txtSecret As EditText
+	Private lblCfgToken As Label
+	Private lblCfgClientId As Label
+	Private lblCfgSecret As Label
+	Private cfgClientId As String
+	Private cfgClientSecret As String
+	
+	
+End Sub
+
+Sub Activity_Create(FirstTime As Boolean)
+	'Do not forget to load the layout file created with the visual designer. For example:
+	'Activity.LoadLayout("Layout1")
+	
+	Activity.LoadLayout("main")
+	lblVersao.Text = "Wms v-"&Application.VersionName
+	ApplyLoginTheme
+	
+	If FirstTime Then
+		gSankhya.Initialize
+	End If
+	fun.Initialize
+	
+	ConfiguraEditTextModerno(txtUsuario)
+	ConfiguraEditTextModerno(txtSenha)
+	ConfiguraEditTextModerno(txToken)
+	ConfiguraEditTextModerno(txtClientId)
+	ConfiguraEditTextModerno(txtSecret)
+	
+End Sub
+
+Private Sub ApplyLoginTheme
+	If File.Exists(File.DirAssets, "backalyneweb.jpg") Then
+		Activity.SetBackgroundImage(LoadBitmapResize(File.DirAssets, "backalyneweb.jpg", Activity.Width, Activity.Height, True))
+	Else
+		Activity.Color = Colors.White
+	End If
+	If ImageView1.IsInitialized Then
+		If File.Exists(File.DirAssets, "logoalynebranco.png") Then
+			Dim w As Int = ImageView1.Width
+			Dim h As Int = ImageView1.Height
+			If w <= 0 Or h <= 0 Then
+				ImageView1.Bitmap = LoadBitmap(File.DirAssets, "logoalynebranco.png")
+			Else
+				ImageView1.Bitmap = LoadBitmapResize(File.DirAssets, "logoalynebranco.png", w, h, True)
+			End If
+		End If
+	End If
+	If lblBemVindo.IsInitialized Then
+		lblBemVindo.Text = "Bem - vindo(a) ao seu Wms!"
+		lblBemVindo.TextColor = Colors.White
+	End If
+	If lblVersao.IsInitialized Then
+		lblVersao.TextColor = Colors.White
+	End If
+	
+	Dim offset As Int = 30dip
+	If ImageView1.IsInitialized Then ImageView1.Top = ImageView1.Top + offset
+	If lblBemVindo.IsInitialized Then lblBemVindo.Top = lblBemVindo.Top + offset
+	If lblVersao.IsInitialized And lblBemVindo.IsInitialized Then lblVersao.Top = lblBemVindo.Top + lblBemVindo.Height - 2dip
+	Dim extraInputs As Int = 10dip
+	If txtUsuario.IsInitialized Then
+		txtUsuario.Top = txtUsuario.Top + offset + 20dip
+		Dim joU As JavaObject = txtUsuario
+		joU.RunMethod("setPadding", Array As Object(5dip, 6dip, 5dip, 6dip))
+	End If
+	If txtSenha.IsInitialized Then
+		Dim joS As JavaObject = txtSenha
+		joS.RunMethod("setPadding", Array As Object(5dip, 6dip, 5dip, 6dip))
+	End If
+	If txtUsuario.IsInitialized And txtSenha.IsInitialized Then
+		txtSenha.Top = txtUsuario.Top + txtUsuario.Height + 12dip
+	Else If txtSenha.IsInitialized Then
+		txtSenha.Top = txtSenha.Top + offset + 20dip + extraInputs
+	End If
+	If btnAcessar.IsInitialized Then
+		If txtSenha.IsInitialized Then
+			btnAcessar.Top = txtSenha.Top + txtSenha.Height + 16dip
+		Else
+			btnAcessar.Top = btnAcessar.Top + offset + extraInputs
+		End If
+	End If
+	If btnConfig.IsInitialized Then
+		If btnAcessar.IsInitialized Then
+			btnConfig.Top = btnAcessar.Top + btnAcessar.Height + 10dip
+		Else
+			btnConfig.Top = btnConfig.Top + offset + extraInputs
+		End If
+	End If
+End Sub
+
+Sub ConfiguraEditTextModerno(et As EditText)
+	If et.IsInitialized = False Then Return
+	' Borda cinza clara arredondada, fundo branco
+	Dim cd As ColorDrawable
+	cd.Initialize2(Colors.White, 2dip,3dip, Colors.RGB(200, 200, 200)) ' cinza claro
+	et.Background = cd
+
+	' Cor do texto normal e do hint
+	et.TextColor = Colors.Black
+	et.HintColor = Colors.RGB(160, 160, 160) ' cinza mais fraco para o hint
+	et.TextSize = 16
+	Dim jo As JavaObject = et
+	jo.RunMethod("setPadding", Array As Object(5dip, 6dip, 5dip, 6dip))
+End Sub
+
+Sub btnSalvar_Click
+	Dim newX As String = txToken.Text.Trim
+	Dim newId As String = txtClientId.Text.Trim
+	Dim newSec As String = txtSecret.Text.Trim
+	If newX = "" Or newId = "" Or newSec = "" Then
+		Msgbox("Preencha Token, ClientId e Secret.", "Wms")
+		Return
+	End If
+	cfgClientId = newId
+	cfgClientSecret = newSec
+	
+	Dim oldIni As Map = ReadConexaoIni
+	Dim api As String = oldIni.GetDefault("APIBASEURL", "https://api.sankhya.com.br")
+	Dim pin As String = oldIni.GetDefault("ACESS_CONFIG", "")
+
+	Dim baseSel As String = GetSelectedBase
+	oldIni.Put("APIBASEURL", api)
+	oldIni.Put("ACESS_CONFIG", pin)
+	oldIni.Put("BASE", baseSel)
+	If baseSel = "2" Then
+		oldIni.Put("XTOKENHOMO", newX)
+		oldIni.Put("CLIENTIDHOMO", newId)
+		oldIni.Put("CLIENTSECRETHOMO", newSec)
+	Else
+		oldIni.Put("XTOKEN", newX)
+		oldIni.Put("CLIENTID", newId)
+		oldIni.Put("CLIENTSECRET", newSec)
+	End If
+	File.WriteString(File.DirInternal, "conexao.ini", SerializeIni(oldIni))
+	
+	SankhyaXToken = newX
+	SankhyaClientId = newId
+	SankhyaClientSecret = newSec
+	gSankhya.Logout
+	
+	pnlConfig.Visible = False
+	btnAcessar.Visible = True
+	btnConfig.Visible = True
+	
+End Sub
+
+Sub btnFechar_Click
+	pnlConfig.Visible = False
+	btnAcessar.Visible = True
+	btnConfig.Visible = True
+End Sub
+
+Sub btnConfig_Click
+	Dim expected As String = gSankhya.GetConfigAccessPin
+	If expected <> "" Then
+		Dim id As InputDialog
+		id.InputType = id.INPUT_TYPE_NUMBERS
+		id.Hint = "Senha"
+		Dim ret As Int = id.Show("Digite a senha de acesso", "Ajustes de Rede", "OK", "", "Cancelar", Null)
+		If ret <> DialogResponse.POSITIVE Then Return
+		If id.Input.Trim <> expected.Trim Then
+			Msgbox("Senha incorreta.", "Wms")
+			Return
+		End If
+	End If
+	
+	pnlConfig.Visible = True
+	btnAcessar.Visible = False
+	btnConfig.Visible = False
+	If pnlConfig.Height < Activity.Height - 24dip Then
+		pnlConfig.Height = Activity.Height - 24dip
+	End If
+	Dim ini As Map = ReadConexaoIni
+	EnsureBaseSelector
+	Dim baseSel As String = ini.GetDefault("BASE", "1")
+	SetSelectedBase(baseSel)
+	LoadConfigFields(ini, baseSel)
+	If btnSalvar.IsInitialized Then
+		Dim tSalvar As Int = btnSalvar.Top
+		If btnSalvar.Tag Is Int Then tSalvar = btnSalvar.Tag
+		btnSalvar.Tag = tSalvar
+		btnSalvar.Top = tSalvar + 20dip
+	End If
+	If btnFechar.IsInitialized Then
+		Dim tFechar As Int = btnFechar.Top
+		If btnFechar.Tag Is Int Then tFechar = btnFechar.Tag
+		btnFechar.Tag = tFechar
+		btnFechar.Top = tFechar + 20dip
+	End If
+	CallSubDelayed(Me, "LayoutConfigPanel")
+	
+End Sub
+
+Private Sub EnsureConfigOverlayLabels
+	If lblCfgToken.IsInitialized Then Return
+	lblCfgToken.Initialize("")
+	lblCfgToken.Text = "Token"
+	lblCfgToken.TextColor = Colors.Black
+	lblCfgToken.TextSize = 18
+	lblCfgToken.Gravity = Gravity.LEFT + Gravity.CENTER_VERTICAL
+	lblCfgToken.Color = Colors.White
+	pnlConfig.AddView(lblCfgToken, 0, 0, 0, 0)
+	
+	lblCfgClientId.Initialize("")
+	lblCfgClientId.Text = "Client Id"
+	lblCfgClientId.TextColor = Colors.Black
+	lblCfgClientId.TextSize = 18
+	lblCfgClientId.Gravity = Gravity.LEFT + Gravity.CENTER_VERTICAL
+	lblCfgClientId.Color = Colors.White
+	pnlConfig.AddView(lblCfgClientId, 0, 0, 0, 0)
+	
+	lblCfgSecret.Initialize("")
+	lblCfgSecret.Text = "Secret"
+	lblCfgSecret.TextColor = Colors.Black
+	lblCfgSecret.TextSize = 18
+	lblCfgSecret.Gravity = Gravity.LEFT + Gravity.CENTER_VERTICAL
+	lblCfgSecret.Color = Colors.White
+	pnlConfig.AddView(lblCfgSecret, 0, 0, 0, 0)
+End Sub
+
+Private Sub EnsureBaseSelector
+	If rdoProd.IsInitialized Then Return
+	rdoProd.Initialize("rdoProd")
+	rdoProd.Text = "PROD (1)"
+	rdoProd.TextColor = Colors.Black
+	rdoHomo.Initialize("rdoHomo")
+	rdoHomo.Text = "HOMO (2)"
+	rdoHomo.TextColor = Colors.Black
+	
+	Dim x As Int = 12dip
+	Dim wAvail As Int = pnlConfig.Width - x * 2
+	If wAvail <= 0 Then wAvail = Activity.Width - x * 2
+	If wAvail <= 0 Then wAvail = 200dip
+	Dim wEach As Int = wAvail / 2
+	pnlConfig.AddView(rdoProd, x, 0, wEach, 26dip)
+	pnlConfig.AddView(rdoHomo, x + wEach, 0, wEach, 26dip)
+End Sub
+
+Private Sub LayoutConfigPanel
+	If pnlConfig.IsInitialized = False Then Return
+	EnsureConfigOverlayLabels
+	If rdoProd.IsInitialized = False Then EnsureBaseSelector
+	
+	Dim x As Int = 12dip
+	Dim w As Int = pnlConfig.Width - x * 2
+	If w <= 0 Then w = Activity.Width - x * 2
+	If w <= 0 Then w = 260dip
+	
+	Dim y As Int = 12dip
+	Dim topButtons As Int = 0
+	If btnSalvar.IsInitialized Then topButtons = Max(topButtons, btnSalvar.Top + btnSalvar.Height)
+	If btnFechar.IsInitialized Then topButtons = Max(topButtons, btnFechar.Top + btnFechar.Height)
+	If topButtons > 0 Then y = topButtons + 24dip
+	
+	Dim lblH As Int = 26dip
+	Dim gapLbl As Int = 6dip
+	Dim gapField As Int = 18dip
+	Dim etH As Int = 44dip
+	If txToken.IsInitialized And txToken.Height > 0 Then etH = txToken.Height
+	
+	lblCfgToken.Left = x
+	lblCfgToken.Top = y
+	lblCfgToken.Width = w
+	lblCfgToken.Height = lblH
+	lblCfgToken.Gravity = Gravity.LEFT + Gravity.CENTER_VERTICAL
+	y = y + lblH + gapLbl
+	
+	If txToken.IsInitialized Then
+		txToken.Left = x
+		txToken.Top = y
+		txToken.Width = w
+		txToken.Height = etH
+		y = y + etH + gapField
+	End If
+	
+	lblCfgClientId.Left = x
+	lblCfgClientId.Top = y
+	lblCfgClientId.Width = w
+	lblCfgClientId.Height = lblH
+	lblCfgClientId.Gravity = Gravity.LEFT + Gravity.CENTER_VERTICAL
+	y = y + lblH + gapLbl
+	
+	If txtClientId.IsInitialized Then
+		txtClientId.Left = x
+		txtClientId.Top = y
+		txtClientId.Width = w
+		txtClientId.Height = etH
+		y = y + etH + gapField
+	End If
+	
+	lblCfgSecret.Left = x
+	lblCfgSecret.Top = y
+	lblCfgSecret.Width = w
+	lblCfgSecret.Height = lblH
+	lblCfgSecret.Gravity = Gravity.LEFT + Gravity.CENTER_VERTICAL
+	y = y + lblH + gapLbl
+	
+	If txtSecret.IsInitialized Then
+		txtSecret.Left = x
+		txtSecret.Top = y
+		txtSecret.Width = w
+		txtSecret.Height = etH
+		y = y + etH + 16dip
+	End If
+	
+	Dim wEach As Int = w / 2
+	rdoProd.Left = x
+	rdoProd.Top = y
+	rdoProd.Width = wEach
+	rdoProd.Height = 26dip
+	rdoHomo.Left = x + wEach
+	rdoHomo.Top = y
+	rdoHomo.Width = wEach
+	rdoHomo.Height = 26dip
+End Sub
+
+Private Sub GetSelectedBase As String
+	If rdoHomo.IsInitialized And rdoHomo.Checked Then Return "2"
+	Return "1"
+End Sub
+
+Private Sub SetSelectedBase(baseSel As String)
+	Dim b As String = baseSel
+	If b <> "2" Then b = "1"
+	If rdoProd.IsInitialized Then rdoProd.Checked = (b = "1")
+	If rdoHomo.IsInitialized Then rdoHomo.Checked = (b = "2")
+End Sub
+
+Private Sub LoadConfigFields(ini As Map, baseSel As String)
+	Dim b As String = baseSel
+	If b = "2" Then
+		txToken.Text = ini.GetDefault("XTOKENHOMO", "")
+		txtClientId.Text = ini.GetDefault("CLIENTIDHOMO", "")
+		txtSecret.Text = ini.GetDefault("CLIENTSECRETHOMO", "")
+	Else
+		txToken.Text = ini.GetDefault("XTOKEN", "")
+		txtClientId.Text = ini.GetDefault("CLIENTID", "")
+		txtSecret.Text = ini.GetDefault("CLIENTSECRET", "")
+	End If
+End Sub
+
+Sub rdoProd_CheckedChange(Checked As Boolean)
+	If Checked = False Then Return
+	If rdoHomo.IsInitialized Then rdoHomo.Checked = False
+	Dim ini As Map = ReadConexaoIni
+	LoadConfigFields(ini, "1")
+End Sub
+
+Sub rdoHomo_CheckedChange(Checked As Boolean)
+	If Checked = False Then Return
+	If rdoProd.IsInitialized Then rdoProd.Checked = False
+	Dim ini As Map = ReadConexaoIni
+	LoadConfigFields(ini, "2")
+End Sub
+
+Private Sub SerializeIni(m As Map) As String
+	Dim sb As StringBuilder
+	sb.Initialize
+	
+	Dim written As Map
+	written.Initialize
+	
+	Dim order As List
+	order.Initialize
+	order.Add("APIBASEURL")
+	order.Add("XTOKEN")
+	order.Add("CLIENTID")
+	order.Add("CLIENTSECRET")
+	order.Add("XTOKENHOMO")
+	order.Add("CLIENTIDHOMO")
+	order.Add("CLIENTSECRETHOMO")
+	order.Add("BASE")
+	order.Add("ACESS_CONFIG")
+	order.Add("MASTER_CONF_USER")
+	order.Add("MASTER_CONF_PASS")
+	order.Add("MASTER_APROV_USER")
+	order.Add("MASTER_APROV_PASS")
+	
+	For Each k As String In order
+		Dim v As String = m.GetDefault(k, "")
+		sb.Append(k).Append("=").Append(v).Append(CRLF)
+		written.Put(k, True)
+	Next
+	
+	For Each k2 As String In m.Keys
+		If written.ContainsKey(k2) Then Continue
+		Dim v2 As String = m.Get(k2)
+		sb.Append(k2).Append("=").Append(v2).Append(CRLF)
+	Next
+	Return sb.ToString
+End Sub
+
+Private Sub SaveIniBase(baseSel As String)
+	Dim ini As Map = ReadConexaoIni
+	ini.Put("BASE", baseSel)
+	File.WriteString(File.DirInternal, "conexao.ini", SerializeIni(ini))
+End Sub
+
+Private Sub ReadConexaoIni As Map
+	Dim m As Map
+	m.Initialize
+	Try
+		If File.Exists(File.DirInternal, "conexao.ini") = False Then
+			If File.Exists(File.DirAssets, "conexao.ini") Then
+				File.Copy(File.DirAssets, "conexao.ini", File.DirInternal, "conexao.ini")
+			Else
+				Dim template As String = _
+					"APIBASEURL=https://api.sankhya.com.br" & CRLF & _
+					"XTOKEN=" & CRLF & _
+					"CLIENTID=" & CRLF & _
+					"CLIENTSECRET=" & CRLF & _
+					"XTOKENHOMO=" & CRLF & _
+					"CLIENTIDHOMO=" & CRLF & _
+					"CLIENTSECRETHOMO=" & CRLF & _
+					"BASE=1" & CRLF & _
+					"ACESS_CONFIG=" & CRLF & _
+					"MASTER_CONF_USER=conf" & CRLF & _
+					"MASTER_CONF_PASS=3521" & CRLF & _
+					"MASTER_APROV_USER=aprov" & CRLF & _
+					"MASTER_APROV_PASS=3521" & CRLF
+				File.WriteString(File.DirInternal, "conexao.ini", template)
+			End If
+		End If
+		Dim raw As String = File.ReadString(File.DirInternal, "conexao.ini")
+		Dim lines() As String = Regex.Split("[\r\n]+", raw)
+		For Each ln As String In lines
+			Dim l As String = ln.Trim
+			If l.Length = 0 Then Continue
+			If l.StartsWith("#") Or l.StartsWith(";") Then Continue
+			Dim p As Int = l.IndexOf("=")
+			If p <= 0 Then Continue
+			Dim k As String = l.SubString2(0, p).Trim.ToUpperCase
+			Dim v As String = l.SubString(p + 1).Trim
+			m.Put(k, v)
+		Next
+		
+		If File.Exists(File.DirAssets, "conexao.ini") Then
+			Dim rawA As String = File.ReadString(File.DirAssets, "conexao.ini")
+			Dim mA As Map
+			mA.Initialize
+			Dim linesA() As String = Regex.Split("[\r\n]+", rawA)
+			For Each lnA As String In linesA
+				Dim lA As String = lnA.Trim
+				If lA.Length = 0 Then Continue
+				If lA.StartsWith("#") Or lA.StartsWith(";") Then Continue
+				Dim pA As Int = lA.IndexOf("=")
+				If pA <= 0 Then Continue
+				Dim kA As String = lA.SubString2(0, pA).Trim.ToUpperCase
+				Dim vA As String = lA.SubString(pA + 1).Trim
+				mA.Put(kA, vA)
+			Next
+			
+			Dim changed As Boolean = False
+			Dim mergeKeys As List
+			mergeKeys.Initialize
+			mergeKeys.Add("XTOKEN")
+			mergeKeys.Add("CLIENTID")
+			mergeKeys.Add("CLIENTSECRET")
+			mergeKeys.Add("XTOKENHOMO")
+			mergeKeys.Add("CLIENTIDHOMO")
+			mergeKeys.Add("CLIENTSECRETHOMO")
+			mergeKeys.Add("BASE")
+			mergeKeys.Add("MASTER_CONF_USER")
+			mergeKeys.Add("MASTER_CONF_PASS")
+			mergeKeys.Add("MASTER_APROV_USER")
+			mergeKeys.Add("MASTER_APROV_PASS")
+			
+			For Each mk As String In mergeKeys
+				Dim cur As String = m.GetDefault(mk, "")
+				If cur = "" Then
+					Dim av As String = mA.GetDefault(mk, "")
+					If av <> "" Then
+						m.Put(mk, av)
+						changed = True
+					End If
+				End If
+			Next
+			
+			If changed Then
+				File.WriteString(File.DirInternal, "conexao.ini", SerializeIni(m))
+			End If
+		End If
+		
+		Dim hasProd As Boolean = (m.GetDefault("XTOKEN", "") <> "" And m.GetDefault("CLIENTID", "") <> "" And m.GetDefault("CLIENTSECRET", "") <> "")
+		Dim hasHomo As Boolean = (m.GetDefault("XTOKENHOMO", "") <> "" And m.GetDefault("CLIENTIDHOMO", "") <> "" And m.GetDefault("CLIENTSECRETHOMO", "") <> "")
+		Dim hasAuth As Boolean = (hasProd Or hasHomo)
+		If hasAuth = False And File.Exists(File.DirAssets, "conexao.ini") Then
+			Dim rawAssets As String = File.ReadString(File.DirAssets, "conexao.ini")
+			Dim m2 As Map
+			m2.Initialize
+			Dim lines2() As String = Regex.Split("[\r\n]+", rawAssets)
+			For Each ln2 As String In lines2
+				Dim l2 As String = ln2.Trim
+				If l2.Length = 0 Then Continue
+				If l2.StartsWith("#") Or l2.StartsWith(";") Then Continue
+				Dim p2 As Int = l2.IndexOf("=")
+				If p2 <= 0 Then Continue
+				Dim k2 As String = l2.SubString2(0, p2).Trim.ToUpperCase
+				Dim v2 As String = l2.SubString(p2 + 1).Trim
+				m2.Put(k2, v2)
+			Next
+			Dim hasProd2 As Boolean = (m2.GetDefault("XTOKEN", "") <> "" And m2.GetDefault("CLIENTID", "") <> "" And m2.GetDefault("CLIENTSECRET", "") <> "")
+			Dim hasHomo2 As Boolean = (m2.GetDefault("XTOKENHOMO", "") <> "" And m2.GetDefault("CLIENTIDHOMO", "") <> "" And m2.GetDefault("CLIENTSECRETHOMO", "") <> "")
+			Dim hasAuth2 As Boolean = (hasProd2 Or hasHomo2)
+			If hasAuth2 Then
+				File.WriteString(File.DirInternal, "conexao.ini", rawAssets)
+				Return m2
+			End If
+		End If
+	Catch
+	End Try
+	Return m
+End Sub
+
+Private Sub ExecuteRows(vSql As String) As ResumableSub
+	Dim Str As String
+	Str = "{" & Chr(13) & _
+		Chr(34) & "serviceName" & Chr(34) & ":" & Chr(34) & "DbExplorerSP.executeQuery" & Chr(34) & "," & Chr(13) & _
+		"	" & Chr(34) & "requestBody" & Chr(34) & ": {" & Chr(13) & _
+		"			" & Chr(34) & "sql" & Chr(34) & ": " & Chr(34) & vSql & Chr(34) & Chr(13) & _
+		"		}" & Chr(13) & _
+		"}" & Chr(13)
+	Dim j As HttpJob
+	j.Initialize("", Me)
+	j.PostString(gSankhya.ServiceUrl("DbExplorerSP.executeQuery", True), Str)
+	j.GetRequest.SetContentType("application/json;charset=ISO-8859-1")
+	j.GetRequest.SetHeader("Content-Type", "application/json")
+	gSankhya.ApplyAuthHeaders(j)
+	Wait For (j) JobDone(j As HttpJob)
+	If j.Success = False Then
+		j.Release
+		Return Null
+	End If
+	Try
+		Dim JSON As JSONParser
+		JSON.Initialize(j.GetString2("ISO-8859-1"))
+		Dim root As Map = JSON.NextObject
+		Dim Status As String = root.Get("status")
+		If Status <> 1 Then
+			j.Release
+			Return Null
+		End If
+		Dim responseBody As Map = root.Get("responseBody")
+		Dim rows As List = responseBody.Get("rows")
+		j.Release
+		Return rows
+	Catch
+		j.Release
+		Return Null
+	End Try
+End Sub
+
+Private Sub ObjToList(o As Object) As List
+	Dim out As List
+	out.Initialize
+	If o = Null Then Return out
+	Try
+		Dim lw As List = o
+		If lw.IsInitialized Then Return lw
+	Catch
+	End Try
+	Try
+		out.Initialize2(o)
+	Catch
+	End Try
+	Return out
+End Sub
+
+Private Sub ValidateUserCredentials(nome As String, senha As String) As ResumableSub
+	Dim userEsc As String = ("" & nome).Replace("'", "''")
+	Dim vSql As String = "SELECT TOP 1 INTER FROM AD_VTSIUSU WITH (NOLOCK) WHERE NOMEUSU = '" & userEsc & "'"
+	Wait For (ExecuteRows(vSql)) Complete (res As Object)
+	If res = Null Then Return False
+	Dim rows As List = ObjToList(res)
+	If rows.IsInitialized = False Or rows.Size = 0 Then Return False
+	Dim row As List = rows.Get(0)
+	If row.IsInitialized = False Or row.Size = 0 Then Return False
+	Dim interDb As String = ("" & row.Get(0)).Trim
+	Return interDb = ("" & senha).Trim
+End Sub
+
+Sub btnAcessar_Click
+	Usuario = txtUsuario.Text.Trim
+	interno = txtSenha.Text.Trim
+	
+	AppMode = ""
+	IsMasterLogin = False
+	MasterRole = ""
+	
+	Dim ini As Map = ReadConexaoIni
+	Dim mConfUser As String = ("" & ini.GetDefault("MASTER_CONF_USER", "conf")).Trim
+	Dim mConfPass As String = ("" & ini.GetDefault("MASTER_CONF_PASS", "3521")).Trim
+	Dim mAprovUser As String = ("" & ini.GetDefault("MASTER_APROV_USER", "aprov")).Trim
+	Dim mAprovPass As String = ("" & ini.GetDefault("MASTER_APROV_PASS", "3521")).Trim
+	
+	Wait For (gSankhya.EnsureAccessToken) Complete (ok As Boolean)
+	If ok = False Then
+		Msgbox("Falha na autenticação Sankhya. Verifique XToken/ClientId/ClientSecret.", "Wms")
+		Return
+	End If
+	
+	If Usuario.ToLowerCase = mConfUser.ToLowerCase And interno = mConfPass Then
+		IsMasterLogin = True
+		MasterRole = "CONF"
+		AppMode = "DEFAULT"
+		StartActivity(modMenu)
+		Return
+	End If
+	
+	If Usuario.ToLowerCase = mAprovUser.ToLowerCase And interno = mAprovPass Then
+		IsMasterLogin = True
+		MasterRole = "APROV"
+		AppMode = "APROV"
+		StartActivity(modMenu)
+		Return
+	End If
+	
+	Wait For (ValidateUserCredentials(Usuario, interno)) Complete (valid As Boolean)
+	If valid = False Then
+		Msgbox("Usuário ou senha inválidos.", "Wms")
+		Return
+	End If
+	AppMode = "DEFAULT"
+	StartActivity(modMenu)
+	
+End Sub
+
+Sub getSession()
+	
+	ProgressDialogShow2("Conectando... Aguarde!!!",False)
+
+	Dim cursor As Cursor
+	cursor = SQL1.ExecQuery("SELECT Servidor FROM tbConexao" )
+	cursor.Position = 0
+	SrvPort = cursor.GetString("Servidor")
+	SrvPort = SrvPort
+	cursor.Close
+	
+	Dim Str As  String
+	Str = "<serviceRequest serviceName="& Chr(34) &"MobileLoginSP.login"& Chr(34) & "> "
+	Str = Str & "<requestBody> "
+	Str = Str & "<NOMUSU>"&Usuario&"</NOMUSU> "
+	Str = Str & "<INTERNO>"&interno&"</INTERNO> "
+	Str = Str & "</requestBody> "
+	Str = Str & "</serviceRequest> "
+	 
+	Dim j As HttpJob
+	j.Initialize("", Me)
+	j.PostString("http://" & SrvPort & "/mge/service.sbr?serviceName=MobileLoginSP.login", Str)
+	j.GetRequest.SetContentType("text/xml;charset=ISO-8859-1")
+	
+	Wait For (j) JobDone(j As HttpJob)
+	
+	If j.Success Then
+	Try
+
+			' ***** Api consumindo a resposta do XML
+			' ***** o retorno vem padão XML
+			Dim xml As Xml2Map
+			xml.Initialize
+					
+			Dim root As Map = xml.Parse(j.GetString2("ISO-8859-1"))
+			Dim resp As Map = root.Get("serviceResponse")
+			Dim atri As Map = resp.Get("Attributes")
+			Dim stat As String = atri.Get("status")
+					
+			If stat = "1" Then
+				Dim resp_Body As Map = resp.Get("responseBody")
+				Vjsessionid = resp_Body.Get("jsessionid")
+				ProgressDialogHide()
+				'StartActivity(modConferencia)
+				StartActivity(modMenu)
+			Else
+				ProgressDialogHide()
+				Msgbox(fun.decodeBase64(resp.Get("statusMessage")),"")
+			End If
+
+	Catch
+			ProgressDialogHide()
+			Log(LastException)
+			Msgbox("Erro ao interpretar resposta!", "")
+			
+	End Try
+	Else
+		ProgressDialogHide()
+		'Msgbox("Erro na conexão: " & jExp.ErrorMessage, "")
+		ProgressDialogHide()
+		If j.ErrorMessage.Contains("timeout") Then
+			Msgbox("O servidor demorou muito para responder. Tente novamente mais tarde.", "Erro de conexão")
+		Else
+			Msgbox("Erro na conexão: " & j.ErrorMessage,"")
+		End If
+		j.Release
+	End If
+	j.Release
+
+	
+End Sub
+
+Sub pnlConfig_LongClick
+	
+	Dim bmp As Bitmap
+	bmp.InitializeSample(File.DirAssets, "logo.png",48,48)
+	Dim Id As InputDialog
+	Id.InputType = Id.INPUT_TYPE_NUMBERS
+	Id.Input = ""
+	Id.Hint  = "Digite o Password"
+	Id.PasswordMode =  True
+	Id.HintColor = Colors.ARGB(196, 255, 140, 0)
+	ret = DialogResponse.CANCEL
+	ret = Id.Show("Digite o Password", "Limpar tabela temp", "Ok", "", "", bmp)
+	If Id.Input="3521" Then
+		SQL1.BeginTransaction
+		Try
+			' limpa a tabela de itens conferidos para iniciar do zero
+			SQL1.ExecNonQuery("delete from tbICC ")
+			SQL1.ExecNonQuery("delete from tbINV ")
+
+			SQL1.TransactionSuccessful
+			Msgbox("Tabelas temp reiniciada!","")
+		Catch
+			Log(LastException.Message)
+			ToastMessageShow("Error: " & LastException.Message, True)
+		End Try
+		SQL1.EndTransaction
+		
+	End If
+	
+End Sub
+
+Sub txtSenha_EnterPressed
+	btnAcessar_Click
+End Sub

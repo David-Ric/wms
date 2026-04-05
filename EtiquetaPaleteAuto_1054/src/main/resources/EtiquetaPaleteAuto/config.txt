@@ -1,0 +1,7 @@
+SRVPORT=grupoalyne.nuvemdatacom.com.br:8274
+NOMUSU=PGA
+INTERNO=a0ctv$me9
+PRINTERPATH=\\10.0.1.21\ZDesigner ZD220-203dpi ZPL
+sqlConsultaFile=consulta.sql
+sqlUpdateFile=update.sql
+XSHIFT=10

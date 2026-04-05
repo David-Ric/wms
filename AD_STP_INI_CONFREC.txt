@@ -1,0 +1,78 @@
+USE [CIGEL_PROD]
+GO
+/****** Object:  StoredProcedure [sankhya].[AD_STP_INI_CONFREC]    Script Date: 17/12/2025 08:23:46 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- =============================================
+-- Autor: Iranildo Cavalcante 
+-- Date.: 15/09/2025
+-- Ref..: Após Separação no coleto o Algoritmo faz alimenta os dados da Conferencia.
+-- Reunião definido por Diretoria
+-- =============================================
+ALTER PROCEDURE [sankhya].[AD_STP_INI_CONFREC] (@NUREC INT)
+AS
+BEGIN
+DECLARE @MSG CHAR(200)
+	, @ERRMSG CHAR(200)
+	, @SOLICITANTE CHAR(10)
+	, @NUCONF INT = 0
+	, @CODUSU INT = 0
+
+	SET @CODUSU = SANKHYA.STP_GET_CODUSULOGADO()
+
+
+	-- ***
+	-- inserir na TGWCON conferencia
+	-- ***
+    INSERT INTO TGWCON (NUCONFERENCIA,SITUACAO,CODUSU,DHINICIOCONF,TIPCONF,DESTFINAL) 
+	(SELECT ULTCOD+1 AS NUCONF
+		, 'E' AS SIT
+		, @CODUSU
+		, GETDATE() 
+		, 'E'
+		, 'N'
+
+	FROM TGFNUM (nolock)
+	WHERE CODEMP = 1 AND 
+		 ARQUIVO = 'TGWCON' 
+	)
+
+
+
+	-- ***
+	-- atualizar o Ultimo Numero da Conferencia
+	-- ***
+	SELECT @NUCONF = ULTCOD+1 
+	FROM TGFNUM (nolock) 
+	WHERE CODEMP = 1 
+	AND ARQUIVO = 'TGWCON' 
+
+	UPDATE TGFNUM 
+		SET ULTCOD = @NUCONF  
+	WHERE CODEMP = 1
+		AND ARQUIVO = 'TGWCON' 
+
+
+
+	-- ***
+	-- atualiza o Numero,Status,CodUsu, Situação da Conferencia na SEPARAÇÃO
+	-- ***
+	UPDATE TGWREC 
+		SET NUCONFERENCIA = @NUCONF
+			, STATUSCONF = 0
+			, CODUSU = @CODUSU
+			, SITUACAO = 3 
+
+	WHERE NURECEBIMENTO = @NUREC
+
+
+
+
+	
+
+
+
+
+END;

@@ -1,0 +1,204 @@
+-- =============================================
+-- Author:		Iranildo Cavalcante
+-- Create date: 15/05/2023
+-- Description:	Stp processar pedido de Vendas no Sankhya
+-- =============================================
+-- EXEC AD_STP_PROC_PEDFORVENDAS 
+
+CREATE PROCEDURE [sankhya].[AD_STP_PROC_PEDFORVENDAS]
+AS
+BEGIN
+DECLARE @PED VARCHAR(20)
+	, @NUNOTA  INT = 0
+	, @SEQUENCIA  INT = 0
+	, @CODEMP  INT = 0
+	, @CODPROD  INT = 0
+	, @CODLOCALORIG  INT = 0
+	, @USOPROD VARCHAR(01)
+	, @QTDNEG decimal(18,6) = 0
+	, @VLRUNIT decimal(18,6) = 0
+	, @VLRTOT decimal(18,2) = 0
+	, @ATUALESTOQUE VARCHAR(01)
+	, @DTALTER datetime
+	, @PENDENTE  VARCHAR(01)
+	, @STATUSNOTA VARCHAR(01)
+	, @CODVOL  VARCHAR(02)
+	, @CODVEND int = 0
+	, @VLRNOTA decimal(18,2) = 0
+	, @VLRITEM decimal(18,2) = 0
+
+
+	-- SET NOCOUNT ON
+
+
+	DECLARE CURSOR1 CURSOR FOR
+	select top 5 RTRIM(LTRIM(Z38.PALMPV))
+		, CAST(ROUND(VALOR,2) AS decimal(18,2))
+	from AD_Z38 Z38 
+	where Z38.PEDIDO IS NULL 
+	  AND Z38.DATA >= CONVERT(date, GETDATE())
+	  AND Z38.DATA <  DATEADD(day, 1, CONVERT(date, GETDATE()))
+
+
+	OPEN CURSOR1
+	FETCH NEXT FROM CURSOR1 INTO @PED, @VLRNOTA
+	WHILE @@FETCH_STATUS = 0
+	BEGIN
+		-- Soma o Valor dos itens ---
+		select @VLRITEM = ROUND(SUM(ROUND(CAST(QTDE AS decimal(18,6)) * CAST(PUNIT AS decimal(18,6)), 2)), 2)
+		from AD_Z39 Z39 (nolock)
+		where Z39.PALMPV = @PED
+		
+		-- pega o Numero da Ultima nota
+		select @NUNOTA = (ULTCOD)+1 
+		from TGFNUM   
+		where ARQUIVO = 'TGFCAB'
+
+
+		-- PRINT 'O Pedido '+@PED+' tem valor do item diferente'
+		 --PRINT @VLRNOTA
+		 --PRINT @VLRITEM
+		 --PRINT ''
+
+
+
+		--IF (@VLRNOTA - @VLRITEM) <= 0.02
+		if ABS(@VLRNOTA - @VLRITEM) <= 0.05
+		BEGIN
+			/***************************************
+				processa o Cabeçalho do Pedido
+			****************************************/
+			--PRINT @VLRNOTA
+			--PRINT @VLRITEM
+
+
+
+			if not exists(select 1 from tgfcab where AD_PALMPC = @PED)
+			begin	
+
+				INSERT INTO TGFCAB (AD_PALMPC,CODEMP,CODVEND,CODPARC,CODTIPVENDA,DTNEG,DTMOV,DTENTSAI,DHTIPVENDA,CODTIPOPER,DHTIPOPER,NUNOTA,NUMNOTA,CIF_FOB,APROVADO,STATUSNOTA,VLRDESCSERV,VLRNOTA,AD_OBSFORVEN,AD_TIPPED,CODEMPNEGOC,DTALTER)
+				select TOP 1 
+				Z38.PALMPV, 
+				Z38.EMP, 
+				Z38.VEND, 
+				Z38.CLIENT, 
+				Z38.COND, 
+				getdate()  DTNEG,
+				Z38.DATA,
+				Z38.DTENTR,
+				TPV.DHALTER DTALTCOND, 
+				'3000' TOP1,
+				(SELECT top 1 DHALTER FROM TGFTOP WHERE CODTIPOPER = 3000 ORDER BY DHALTER DESC) DTALTTOP, 
+				(SELECT (ULTCOD)+1 FROM TGFNUM WHERE ARQUIVO = 'TGFCAB') NUMNOTA,
+				0 NUMNOTA1,
+				'C' CIFFOB,
+				'S' APROVADO,
+				'A' STATUSNOTA,
+				'0' ZERO,
+				Z38.VALOR,
+				Z38.OBS,
+				z38.TIPPED,
+				Z38.EMP,
+				Z38.DTENTR
+				from AD_Z38 Z38
+				LEFT JOIN TGFTPV TPV ON TPV.CODTIPVENDA = Z38.COND
+				where ISNULL(Z38.PEDIDO,'') = '' and
+					 Z38.PALMPV = @PED
+				
+				UPDATE TGFCAB SET CODNAT = 110102
+				WHERE AD_PALMPC = @PED
+				  AND CODEMP NOT IN (1, 6)
+				
+				
+
+				--PRINT '1O Pedido '+@PED+' tem valor do item diferente'
+				--PRINT @VLRNOTA
+				--PRINT @VLRITEM
+				--PRINT ''
+
+
+			end
+
+			/*************************************************************	
+				se apos processamento não existe itens processa novamente
+			*************************************************************/
+			if not exists (SELECT 1 FROM TGFITE ITE WHERE ITE.NUNOTA = @NUNOTA) 
+			begin
+					/*
+						processa os itens do Pedido
+					*/
+						DECLARE CUR_ITT CURSOR LOCAL FAST_FORWARD FOR
+						select CAB.NUNOTA
+							, LTRIM(row_number() OVER (ORDER BY Z39.CODPRO))  SEQ
+							, CAB.CODEMP
+							, Z39.CODPRO
+							, PRO.CODLOCALPADRAO
+							, PRO.USOPROD
+							, Z39.QTDE
+							, Z39.PUNIT
+							, Z39.QTDE*Z39.PUNIT VLR
+							, 0 ATUAEST
+							, CAB.DTALTER DT
+							, 'S' PENDENTE
+							, 'A' STATUSNF
+							, PRO.CODVOL
+							, Z39.VEND
+				
+						from AD_Z39 Z39 (nolock), TGFPRO (nolock) PRO, TGFCAB (nolock) CAB
+						WHERE Z39.PALMPV = @PED
+						AND PRO.CODPROD  = Z39.CODPRO
+						AND Z39.PALMPV   = CAB.AD_PALMPC
+
+						OPEN CUR_ITT
+						FETCH NEXT FROM CUR_ITT INTO @NUNOTA,@SEQUENCIA,@CODEMP,@CODPROD,@CODLOCALORIG,@USOPROD,@QTDNEG,@VLRUNIT,@VLRTOT,@ATUALESTOQUE,@DTALTER,@PENDENTE,@STATUSNOTA,@CODVOL,@CODVEND
+						WHILE @@FETCH_STATUS = 0
+						BEGIN
+
+								INSERT INTO TGFITE (NUNOTA,SEQUENCIA,CODEMP,CODPROD,CODLOCALORIG,USOPROD,QTDNEG,VLRUNIT,VLRTOT,ATUALESTOQUE,DTALTER,PENDENTE,STATUSNOTA,CODVOL,CODVEND)
+											values (@NUNOTA,@SEQUENCIA,@CODEMP,@CODPROD,@CODLOCALORIG,@USOPROD,@QTDNEG,@VLRUNIT,@VLRTOT,@ATUALESTOQUE,@DTALTER,@PENDENTE,@STATUSNOTA,@CODVOL,@CODVEND)
+
+
+								exec sankhya.CALCULAICMSIPI @NUNOTA , @SEQUENCIA
+
+								FETCH NEXT FROM CUR_ITT INTO @NUNOTA,@SEQUENCIA,@CODEMP,@CODPROD,@CODLOCALORIG,@USOPROD,@QTDNEG,@VLRUNIT,@VLRTOT,@ATUALESTOQUE,@DTALTER,@PENDENTE,@STATUSNOTA,@CODVOL,@CODVEND
+						
+						END
+						CLOSE CUR_ITT;
+						DEALLOCATE CUR_ITT;
+
+
+					/************************
+						atualiza os totais
+					************************/
+					UPDATE T1 SET T1.VLRIPI = (SELECT SUM(T2.VLRIPI)  FROM TGFITE T2 WHERE T2.NUNOTA = T1.NUNOTA)
+							   , T1.VLRICMS = (SELECT SUM(T2.VLRICMS) FROM TGFITE T2 WHERE T2.NUNOTA = T1.NUNOTA)
+							   , T1.VLRNOTA = (SELECT SUM(T2.VLRTOT)+SUM(T2.VLRIPI) FROM TGFITE T2 WHERE T2.NUNOTA = T1.NUNOTA)
+
+					FROM TGFCAB T1
+					WHERE t1.AD_PALMPC = @PED
+					AND T1.CODTIPOPER = 3000;
+
+					/************************
+						atualiza a Z38 com o numero unico 
+					************************/
+					update AD_Z38 set PEDIDO = @NUNOTA
+					WHERE PALMPV = @PED
+
+					/************************
+						atualiza o contador nunota
+					************************/
+					UPDATE TGFNUM SET ULTCOD = ULTCOD+1
+					WHERE ARQUIVO = 'TGFCAB'
+
+
+				end
+
+		END
+
+		FETCH NEXT FROM CURSOR1 INTO @PED, @VLRNOTA
+				
+	END
+	CLOSE CURSOR1;
+	DEALLOCATE CURSOR1;
+		
+END;

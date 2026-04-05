@@ -1,0 +1,13 @@
+SRVPORT=grupoalyne.nuvemdatacom.com.br:8274
+NOMUSU=PGA
+INTERNO=a0ctv$me9
+USUARIO=PGA
+SENHA=a0ctv$me9
+APIBASEURL=https://api.sankhya.com.br
+APIXTOKEN=556fce7c-e9f1-46c5-a83a-7ae3890ce935
+APICLIENTID=cd3f2c45-add3-485d-ab2c-5300fb494aa2
+APICLIENTSECRET=4HNUt5kRQeyV7f0RawkDQI4UMlFIaAbf
+PRINTERPATH=\\10.0.1.21\ZDesigner ZD220-203dpi ZPL
+sqlConsultaFile=consulta.sql
+sqlUpdateFile=update.sql
+XSHIFT=10

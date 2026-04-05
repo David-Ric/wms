@@ -1,0 +1,5 @@
+connSQLServerUrl=jdbc:sqlserver://grupoalyne.nuvemdatacom.com.br:1674;databaseName=CIGEL_PROD;user=SANKHYA;password=Z3eeb6s45;encrypt=true;trustServerCertificate=true;
+PRINTERPATH=\\10.0.1.21\ZDesigner ZD220-203dpi ZPL
+sqlConsultaFile=consulta.sql
+sqlUpdateFile=update.sql
+XSHIFT=10

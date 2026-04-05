@@ -1,0 +1,474 @@
+20260306090307 - ERRO na consulta/atualização: No suitable driver found for jdbc:sqlserver://grupoalyne.nuvemdatacom.com.br:1674;databaseName=CIGEL_PROD;user=SANKHYA;password=********;
+20260306090307 - SUCESSO: cópia realizada para C:\temp\Etiqueta_20260306_090307_809.txt (130 bytes)
+20260306090557 - ERRO na consulta/atualização: No suitable driver found for jdbc:sqlserver://grupoalyne.nuvemdatacom.com.br:1674;databaseName=CIGEL_PROD;user=SANKHYA;password=********;
+20260306090558 - SUCESSO: cópia realizada para C:\temp\Etiqueta_20260306_090558_000.txt (130 bytes)
+20260306091042 - ERRO na consulta/atualização: No suitable driver found for jdbc:sqlserver://grupoalyne.nuvemdatacom.com.br:1674;databaseName=CIGEL_PROD;user=SANKHYA;password=********;
+20260306091042 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260306101521 - ERRO na consulta/atualização: A propriedade "encrypt" está definida como "true" e a propriedade "trustServerCertificate" está definida como "false", mas o driver não pôde estabelecer uma conexão segura com o SQL Server usando a criptografia do protocolo SSL (SSL): Erro: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target. ClientConnectionId:735b78ff-8168-4c0e-b88c-e10f879362b3
+20260306101521 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260306102102 - ERRO na consulta/atualização: A propriedade "encrypt" está definida como "true" e a propriedade "trustServerCertificate" está definida como "false", mas o driver não pôde estabelecer uma conexão segura com o SQL Server usando a criptografia do protocolo SSL (SSL): Erro: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target. ClientConnectionId:bd221231-db91-4b68-bca8-d08d7ff54b68
+20260306102102 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260306102728 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:46cab3f3-0e2b-441b-9482-e682db62b2a3
+20260306102728 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260306103400 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:333dd6be-d5ed-4f5a-9641-16f1cb09844a
+20260306103400 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260306104227 - SUCESSO: cópia realizada para C:\temp\Etiqueta_20260306_104227_636_0.txt
+20260306104227 - ERRO na consulta/atualização: Sintaxe incorreta próxima à palavra-chave 'AND'.
+20260306104227 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260306104557 - SUCESSO: cópia realizada para C:\temp\Etiqueta_20260306_104557_585_0.txt
+20260306104557 - Registro marcado como IMPRESSO='S'
+20260306110247 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:47c7f31e-33e8-427f-8a3e-6b17d809ae5d
+20260306110247 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260306110413 - ERRO: falha ao enviar impressão
+20260306110413 - Registro marcado como IMPRESSO='S'
+20260306111836 - SUCESSO: impressão enviada
+20260306111836 - Registro marcado como IMPRESSO='S'
+20260306112704 - SUCESSO: impressão enviada
+20260306112705 - Registro marcado como IMPRESSO='S'
+20260306113201 - SUCESSO: impressão enviada
+20260306113202 - Registro marcado como IMPRESSO='S'
+20260306120452 - SUCESSO: impressão enviada
+20260306120453 - Registro marcado como IMPRESSO='S'
+20260306120818 - SUCESSO: impressão enviada
+20260306120818 - Registro marcado como IMPRESSO='S'
+20260306120850 - SUCESSO: impressão enviada
+20260306120850 - Registro marcado como IMPRESSO='S'
+20260306120938 - SUCESSO: impressão enviada
+20260306120938 - Registro marcado como IMPRESSO='S'
+20260306121037 - SUCESSO: impressão enviada
+20260306121037 - Registro marcado como IMPRESSO='S'
+20260306121430 - SUCESSO: impressão enviada
+20260306121430 - Registro marcado como IMPRESSO='S'
+20260306121439 - SUCESSO: impressão enviada
+20260306121440 - Registro marcado como IMPRESSO='S'
+20260306121745 - SUCESSO: impressão enviada
+20260306121745 - Registro marcado como IMPRESSO='S'
+20260306121900 - SUCESSO: impressão enviada
+20260306121900 - Registro marcado como IMPRESSO='S'
+20260306122110 - SUCESSO: impressão enviada
+20260306122110 - Registro marcado como IMPRESSO='S'
+20260306122653 - SUCESSO: impressão enviada
+20260306122653 - Registro marcado como IMPRESSO='S'
+20260306122719 - SUCESSO: impressão enviada
+20260306122719 - Registro marcado como IMPRESSO='S'
+20260306122729 - SUCESSO: impressão enviada
+20260306122729 - Registro marcado como IMPRESSO='S'
+20260306122738 - SUCESSO: impressão enviada
+20260306122738 - Registro marcado como IMPRESSO='S'
+20260306122746 - SUCESSO: impressão enviada
+20260306122746 - Registro marcado como IMPRESSO='S'
+20260306122757 - SUCESSO: impressão enviada
+20260306122757 - Registro marcado como IMPRESSO='S'
+20260306122810 - SUCESSO: impressão enviada
+20260306122810 - Registro marcado como IMPRESSO='S'
+20260306122838 - SUCESSO: impressão enviada
+20260306122838 - Registro marcado como IMPRESSO='S'
+20260306122841 - SUCESSO: impressão enviada
+20260306122841 - Registro marcado como IMPRESSO='S'
+20260306122906 - SUCESSO: impressão enviada
+20260306122906 - Registro marcado como IMPRESSO='S'
+20260306125425 - SUCESSO: impressão enviada
+20260306125425 - Registro marcado como IMPRESSO='S'
+20260309092739 - SUCESSO: impressão enviada
+20260309092739 - Registro marcado como IMPRESSO='S'
+20260309092739 - SUCESSO: impressão enviada
+20260309092740 - Registro marcado como IMPRESSO='S'
+20260309092858 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309093211 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:c19d8695-d717-4a2c-a894-a4c5093b075b
+20260309093211 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309093240 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:dd0f3556-a299-4761-92db-c70549361cee
+20260309093240 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309093302 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:fea606d8-e9e8-4e36-86a7-59ed0e03be3c
+20260309093302 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309093315 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:618db137-d1c7-4214-bc1e-c24bc4e78566
+20260309093315 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309093558 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:dd0908a7-6d36-47d5-87e4-24f0de674a07
+20260309093558 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309132712 - SUCESSO: impressão enviada
+20260309132712 - Registro marcado como IMPRESSO='S'
+20260309132712 - SUCESSO: impressão enviada
+20260309132713 - Registro marcado como IMPRESSO='S'
+20260309132754 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309132830 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309132906 - SUCESSO: impressão enviada
+20260309132906 - Registro marcado como IMPRESSO='S'
+20260309132906 - SUCESSO: impressão enviada
+20260309132906 - Registro marcado como IMPRESSO='S'
+20260309133049 - SUCESSO: impressão enviada
+20260309133049 - Registro marcado como IMPRESSO='S'
+20260309133049 - SUCESSO: impressão enviada
+20260309133049 - Registro marcado como IMPRESSO='S'
+20260309133105 - SUCESSO: impressão enviada
+20260309133105 - Registro marcado como IMPRESSO='S'
+20260309133105 - SUCESSO: impressão enviada
+20260309133105 - Registro marcado como IMPRESSO='S'
+20260309133117 - SUCESSO: impressão enviada
+20260309133117 - Registro marcado como IMPRESSO='S'
+20260309133117 - SUCESSO: impressão enviada
+20260309133117 - Registro marcado como IMPRESSO='S'
+20260309133217 - SUCESSO: impressão enviada
+20260309133217 - Registro marcado como IMPRESSO='S'
+20260309133217 - SUCESSO: impressão enviada
+20260309133217 - Registro marcado como IMPRESSO='S'
+20260309133320 - SUCESSO: impressão enviada
+20260309133320 - Registro marcado como IMPRESSO='S'
+20260309133320 - SUCESSO: impressão enviada
+20260309133320 - Registro marcado como IMPRESSO='S'
+20260309133324 - SUCESSO: impressão enviada
+20260309133324 - Registro marcado como IMPRESSO='S'
+20260309133324 - SUCESSO: impressão enviada
+20260309133324 - Registro marcado como IMPRESSO='S'
+20260309133408 - SUCESSO: impressão enviada
+20260309133409 - Registro marcado como IMPRESSO='S'
+20260309133409 - SUCESSO: impressão enviada
+20260309133409 - Registro marcado como IMPRESSO='S'
+20260309133855 - SUCESSO: impressão enviada
+20260309133855 - Registro marcado como IMPRESSO='S'
+20260309133855 - SUCESSO: impressão enviada
+20260309133856 - Registro marcado como IMPRESSO='S'
+20260309134042 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:2fb1650b-438f-4e99-9bd3-7d5b39ed95a5
+20260309134042 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309134108 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:67526191-e225-42da-8bd1-bd4edf45703f
+20260309134108 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309134119 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:c2211bf3-883f-4a69-b816-0277784e6f91
+20260309134119 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309134155 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:a00f4f2e-fcb8-4653-86c8-a8aaad750b18
+20260309134155 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309144940 - ERRO: falha ao enviar impressão
+20260309144940 - ERRO: falha ao enviar impressão
+20260309145011 - ERRO: falha ao enviar impressão
+20260309145011 - ERRO: falha ao enviar impressão
+20260309150027 - ERRO: falha ao enviar impressão
+20260309150027 - ERRO: falha ao enviar impressão
+20260309150042 - ERRO: falha ao enviar impressão
+20260309150042 - ERRO: falha ao enviar impressão
+20260309150046 - ERRO: falha ao enviar impressão
+20260309150046 - ERRO: falha ao enviar impressão
+20260309150110 - ERRO: falha ao enviar impressão
+20260309150110 - ERRO: falha ao enviar impressão
+20260309150236 - ERRO: falha ao enviar impressão
+20260309150236 - ERRO: falha ao enviar impressão
+20260309150249 - ERRO: falha ao enviar impressão
+20260309150249 - ERRO: falha ao enviar impressão
+20260309150753 - ERRO: falha ao enviar impressão
+20260309150753 - ERRO: falha ao enviar impressão
+20260309151005 - SUCESSO: impressão enviada
+20260309151005 - Registro marcado como IMPRESSO='S'
+20260309151005 - SUCESSO: impressão enviada
+20260309151005 - Registro marcado como IMPRESSO='S'
+20260309151050 - SUCESSO: impressão enviada
+20260309151050 - Registro marcado como IMPRESSO='S'
+20260309151050 - SUCESSO: impressão enviada
+20260309151050 - Registro marcado como IMPRESSO='S'
+20260309151241 - SUCESSO: impressão enviada
+20260309151241 - Registro marcado como IMPRESSO='S'
+20260309151955 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309152141 - ERRO na consulta/atualização: Falha na conexão TCP/IP com o host grupoalyne.nuvemdatacom.com.br, porta 1674. Erro: "connect timed out. Verifique as propriedades da conexão. Verifique se uma instância do SQL Server está sendo executada no host e se está aceitando conexões TCP/IP na porta. Verifique se as conexões TCP na porta não foram bloqueadas por um firewall.".
+20260309152141 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309152217 - ERRO na consulta/atualização: Falha na conexão TCP/IP com o host grupoalyne.nuvemdatacom.com.br, porta 1674. Erro: "connect timed out. Verifique as propriedades da conexão. Verifique se uma instância do SQL Server está sendo executada no host e se está aceitando conexões TCP/IP na porta. Verifique se as conexões TCP na porta não foram bloqueadas por um firewall.".
+20260309152217 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309152242 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309152356 - SUCESSO: impressão enviada
+20260309152356 - Registro marcado como IMPRESSO='S'
+20260309152356 - SUCESSO: impressão enviada
+20260309152356 - Registro marcado como IMPRESSO='S'
+20260309152425 - SUCESSO: impressão enviada
+20260309152426 - Registro marcado como IMPRESSO='S'
+20260309152426 - SUCESSO: impressão enviada
+20260309152426 - Registro marcado como IMPRESSO='S'
+20260309152429 - SUCESSO: impressão enviada
+20260309152430 - Registro marcado como IMPRESSO='S'
+20260309152430 - SUCESSO: impressão enviada
+20260309152430 - Registro marcado como IMPRESSO='S'
+20260309152528 - SUCESSO: impressão enviada
+20260309152528 - Registro marcado como IMPRESSO='S'
+20260309152528 - SUCESSO: impressão enviada
+20260309152528 - Registro marcado como IMPRESSO='S'
+20260309152552 - SUCESSO: impressão enviada
+20260309152552 - Registro marcado como IMPRESSO='S'
+20260309152552 - SUCESSO: impressão enviada
+20260309152552 - Registro marcado como IMPRESSO='S'
+20260309152603 - SUCESSO: impressão enviada
+20260309152603 - Registro marcado como IMPRESSO='S'
+20260309152603 - SUCESSO: impressão enviada
+20260309152603 - Registro marcado como IMPRESSO='S'
+20260309154124 - SUCESSO: impressão enviada
+20260309154124 - Registro marcado como IMPRESSO='S'
+20260309154124 - SUCESSO: impressão enviada
+20260309154125 - Registro marcado como IMPRESSO='S'
+20260309154141 - SUCESSO: impressão enviada
+20260309154141 - Registro marcado como IMPRESSO='S'
+20260309154141 - SUCESSO: impressão enviada
+20260309154141 - Registro marcado como IMPRESSO='S'
+20260309154225 - SUCESSO: impressão enviada
+20260309154225 - Registro marcado como IMPRESSO='S'
+20260309154225 - SUCESSO: impressão enviada
+20260309154225 - Registro marcado como IMPRESSO='S'
+20260309162715 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:76d12243-60a5-475e-a394-a649326dedc4
+20260309162715 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309162732 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:7db33405-676d-4a2d-89f7-786eb4e8e620
+20260309162732 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309162813 - SUCESSO: impressão enviada
+20260309162813 - Registro marcado como IMPRESSO='S'
+20260309162813 - SUCESSO: impressão enviada
+20260309162813 - Registro marcado como IMPRESSO='S'
+20260309165356 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:9b6a0d36-630c-4484-add1-3fc870f8e86d
+20260309165356 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309165429 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:4bf39955-c5c3-47a7-a293-0669c60ae83b
+20260309165429 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309165431 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:a9c27665-50c5-419c-b1fc-dcfc51249726
+20260309165431 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309165505 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:2559f12d-f9aa-409a-9d6f-0599f551b95e
+20260309165505 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309165825 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:b76e274c-50e4-48d8-878c-dff245ca4e08
+20260309165825 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309170009 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:558a55f6-ef80-4a9c-a3cc-2b0c5e0a7ac3
+20260309170009 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309171220 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:2487b395-bdaf-415d-8410-87fa44ec1ccc
+20260309171220 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309172414 - ERRO na consulta/atualização: Não é possível abrir o banco de dados "SANKHYA_PROD" solicitado pelo logon. Falha de logon. ClientConnectionId:9c2006a3-bb91-4afb-8c72-bc8f4ef8da62
+20260309172414 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309172433 - ERRO na consulta/atualização: Não é possível abrir o banco de dados "SANKHYA_PROD" solicitado pelo logon. Falha de logon. ClientConnectionId:7795a9bc-42bf-4a7a-ad0f-8bee6215e46f
+20260309172433 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260309172538 - SUCESSO: impressão enviada
+20260309172538 - Registro marcado como IMPRESSO='S'
+20260309172538 - SUCESSO: impressão enviada
+20260309172538 - Registro marcado como IMPRESSO='S'
+20260309172601 - SUCESSO: impressão enviada
+20260309172601 - Registro marcado como IMPRESSO='S'
+20260309172601 - SUCESSO: impressão enviada
+20260309172601 - Registro marcado como IMPRESSO='S'
+20260310073240 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:7a82326f-e30a-4a2f-9f2e-25c1b79a3fbf
+20260310073240 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260310073423 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:8abc4f19-be30-4fca-9455-67148a9959d2
+20260310073423 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260310073551 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:c6aeee08-a36e-44ed-9d47-a1d6c0776b29
+20260310073551 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260310073637 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:559b64d9-df02-44c4-8c59-cbab7b63515c
+20260310073637 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260310073720 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:bb19412c-541d-481d-902d-7acf91c377d8
+20260310073720 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260310074214 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:eacc62bf-510f-4a0e-a6d2-cbbe81151514
+20260310074214 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260310074252 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:c647bdba-3d50-4e78-9926-8847a8faaf5a
+20260310074252 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260310075640 - SUCESSO: impressão enviada
+20260310075640 - Registro marcado como IMPRESSO='S'
+20260310075640 - SUCESSO: impressão enviada
+20260310075640 - Registro marcado como IMPRESSO='S'
+20260310080026 - SUCESSO: impressão enviada
+20260310080026 - Registro marcado como IMPRESSO='S'
+20260310080026 - SUCESSO: impressão enviada
+20260310080026 - Registro marcado como IMPRESSO='S'
+20260310080101 - SUCESSO: impressão enviada
+20260310080101 - Registro marcado como IMPRESSO='S'
+20260310080101 - SUCESSO: impressão enviada
+20260310080101 - Registro marcado como IMPRESSO='S'
+20260310080236 - SUCESSO: impressão enviada
+20260310080236 - Registro marcado como IMPRESSO='S'
+20260310080236 - SUCESSO: impressão enviada
+20260310080236 - Registro marcado como IMPRESSO='S'
+20260310080408 - SUCESSO: impressão enviada
+20260310080408 - Registro marcado como IMPRESSO='S'
+20260310080409 - SUCESSO: impressão enviada
+20260310080409 - Registro marcado como IMPRESSO='S'
+20260310091245 - SUCESSO: impressão enviada
+20260310091245 - Registro marcado como IMPRESSO='S'
+20260310091245 - SUCESSO: impressão enviada
+20260310091245 - Registro marcado como IMPRESSO='S'
+20260310091329 - SUCESSO: impressão enviada
+20260310091329 - Registro marcado como IMPRESSO='S'
+20260313142200 - QR Code gerado: 0099540701011231900000000001
+20260313142200 - SUCESSO: impressão enviada
+20260313142200 - Registro marcado como IMPRESSO='S'
+20260313142200 - QR Code gerado: 0099541701011231900000000001
+20260313142200 - SUCESSO: impressão enviada
+20260313142201 - Registro marcado como IMPRESSO='S'
+20260313142210 - ERRO na consulta/atualização: For input string: "196350PL"
+20260313142210 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260313142215 - ERRO na consulta/atualização: For input string: "196350PL"
+20260313142215 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260313160932 - ERRO na consulta/atualização: Nome de coluna '000000000001' inválido.
+20260313160932 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260313161026 - ERRO na consulta/atualização: Nome de coluna '000000000001' inválido.
+20260313161026 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260313161134 - QR Code gerado: 01000001000000000001
+20260313161134 - SUCESSO: impressão enviada
+20260313161134 - Registro marcado como IMPRESSO='S'
+20260313161134 - QR Code gerado: 01000001123190000000000001
+20260313161134 - SUCESSO: impressão enviada
+20260313161134 - Registro marcado como IMPRESSO='S'
+20260313161834 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260313161956 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260313162230 - QR Code gerado: 0099570101000001123190000000000001
+20260313162230 - SUCESSO: impressão enviada
+20260313162230 - Registro marcado como IMPRESSO='S'
+20260317151237 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:e8392950-2e58-4115-b22d-825e51997d17
+20260317151237 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260317151318 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:f5a0a0c6-f412-4876-8731-5cb5dbfb3a5c
+20260317151318 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260317151417 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:ec1be5ce-c82d-41f8-8b79-e39f3823df0f
+20260317151417 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318072725 - ERRO na consulta/atualização: Falha de logon do usuário 'SANKHYA'. ClientConnectionId:4c01b74b-3523-492b-9677-7e2af6e9806c
+20260318072725 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318080557 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318080630 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318082117 - API configurada (disco): http://grupoalyne.nuvemdatacom.com.br:8274 / usuário=PGA
+20260318082117 - ERRO na consulta/atualização: DbExplorerSP.executeQuery falhou: Não autorizado.
+20260318082117 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318082206 - API configurada (disco): http://grupoalyne.nuvemdatacom.com.br:8274 / usuário=ADMIN
+20260318082206 - ERRO na consulta/atualização: Login falhou: Usuário/Senha inválido.
+20260318082206 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318082235 - API configurada (disco): http://grupoalyne.nuvemdatacom.com.br:8274 / usuário=admin
+20260318082235 - ERRO na consulta/atualização: Login falhou: Usuário/Senha inválido.
+20260318082235 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318084806 - API configurada (disco): http://grupoalyne.nuvemdatacom.com.br:8274 / usuário=PGA
+20260318084806 - Falha executeQuery, relogando e tentando novamente: DbExplorerSP.executeQuery falhou: Não autorizado.
+20260318084807 - ERRO na consulta/atualização: DbExplorerSP.executeQuery falhou: Não autorizado.
+20260318084807 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318084958 - API configurada (disco): http://grupoalyne.nuvemdatacom.com.br:8274 / usuário=ADMIN
+20260318084959 - Login JSON falhou, tentando XML: Login falhou: Usuário/Senha inválido.
+20260318084959 - ERRO na consulta/atualização: Login falhou: <![CDATA[VXN14XJpby9TZW5oYSBpbnbhbGlkby4=]]>
+20260318084959 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318085020 - API configurada (disco): http://grupoalyne.nuvemdatacom.com.br:8274 / usuário=admin
+20260318085021 - Login JSON falhou, tentando XML: Login falhou: Usuário/Senha inválido.
+20260318085021 - ERRO na consulta/atualização: Login falhou: <![CDATA[VXN14XJpby9TZW5oYSBpbnbhbGlkby4=]]>
+20260318085021 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318085520 - API configurada (disco): http://grupoalyne.nuvemdatacom.com.br:8274 / usuário=PGA
+20260318085521 - QR Code gerado: 0099540701000001123190000001
+20260318085521 - SUCESSO: impressão enviada
+20260318085521 - Falha update, relogando e tentando novamente: DbExplorerSP.executeQuery falhou: Permitido apenas a execução de consultas, a instrução possui 'UPDATE', 'DELETE' ou 'INSERT' e tais comandos não são permitidos.
+20260318085522 - ERRO na consulta/atualização: DbExplorerSP.executeQuery falhou: Permitido apenas a execução de consultas, a instrução possui 'UPDATE', 'DELETE' ou 'INSERT' e tais comandos não são permitidos.
+20260318085522 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318095843 - API configurada (disco): https://api.sankhya.com.br / autenticação=token
+20260318095844 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318095845 - CONSULTA HTTP 200 => {"serviceName":"DbExplorerSP.executeQuery","status":"1","pendingPrinting":"false","transactionId":"4704D705EAB9AD55BFAA5699B1ED8BA1","responseBody":{"fieldsMetadata":[{"name":"CODPROD","description":"CODPROD","order":1,"userType":"I"},{"name":"NUNOTA","description":"NUNOTA","order":2,"userType":"I"},{"name":"CODBARRA","description":"CODBARRA","order":3,"userType":"S"},{"name":"QTDNEG","description":"QTDNEG","order":4,"userType":"I"},{"name":"CONTROLE","description":"CONTROLE","order":5,"userType":"S"}],"rows":[[1123190,995407,"PL1123190",1,"000001"],[1123190,995417,"PL1123190",1,"000001"]],"burstLimit":false,"timeQuery":"4ms","timeResultSet":"1ms"}}
+20260318095845 - CONSULTA status=1 linhas=2
+20260318095845 - QR Code gerado: 0099540701000001123190000001
+20260318095845 - SUCESSO: impressão enviada
+20260318095845 - CONSULTA HTTP 200 => {"serviceName":"DbExplorerSP.executeQuery","status":"0","pendingPrinting":"false","transactionId":"5020EF3EC8B7FC205F89EB11C970ABC5","tsError":{"tsErrorCode":"CORE_E03690","tsErrorLevel":"ERROR"},"statusMessage":"Permitido apenas a execução de consultas, a instrução possui 'UPDATE', 'DELETE' ou 'INSERT' e tais comandos não são permitidos."}
+20260318095845 - Falha update, relogando e tentando novamente: DbExplorerSP.executeQuery falhou: Permitido apenas a execução de consultas, a instrução possui 'UPDATE', 'DELETE' ou 'INSERT' e tais comandos não são permitidos.
+20260318095846 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318095846 - CONSULTA HTTP 200 => {"serviceName":"DbExplorerSP.executeQuery","status":"0","pendingPrinting":"false","transactionId":"A7897EB63277B7911C7136F1058AD87F","tsError":{"tsErrorCode":"CORE_E03690","tsErrorLevel":"ERROR"},"statusMessage":"Permitido apenas a execução de consultas, a instrução possui 'UPDATE', 'DELETE' ou 'INSERT' e tais comandos não são permitidos."}
+20260318095846 - ERRO na consulta/atualização: DbExplorerSP.executeQuery falhou: Permitido apenas a execução de consultas, a instrução possui 'UPDATE', 'DELETE' ou 'INSERT' e tais comandos não são permitidos.
+20260318095846 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318101917 - API configurada (disco): https://api.sankhya.com.br / autenticação=token
+20260318101919 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318101920 - CONSULTA HTTP 200 => {"serviceName":"DbExplorerSP.executeQuery","status":"1","pendingPrinting":"false","transactionId":"7F4E1AADB795D20A8817328DE99DF7C9","responseBody":{"fieldsMetadata":[{"name":"CODPROD","description":"CODPROD","order":1,"userType":"I"},{"name":"NUNOTA","description":"NUNOTA","order":2,"userType":"I"},{"name":"CODBARRA","description":"CODBARRA","order":3,"userType":"S"},{"name":"QTDNEG","description":"QTDNEG","order":4,"userType":"I"},{"name":"CONTROLE","description":"CONTROLE","order":5,"userType":"S"}],"rows":[[1123190,995407,"PL1123190",1,"000001"],[1123190,995417,"PL1123190",1,"000001"]],"burstLimit":false,"timeQuery":"4ms","timeResultSet":"1ms"}}
+20260318101920 - CONSULTA status=1 linhas=2
+20260318101920 - QR Code gerado: 0099540701000001123190000001
+20260318101920 - SUCESSO: impressão enviada
+20260318101920 - UPDATE HTTP 200 => {"serviceName":"DbExplorerSP.executeUpdate","status":"0","pendingPrinting":"false","transactionId":"DA9BADCDEC903537E90F9BE7989E43D8","statusMessage":"Método executeUpdate não encontrado na classe br.com.sankhya.modelcore.facades.DbExplorerSPBean ou não atende a especificação nomeMetodo(ServiceContext)"}
+20260318101920 - Falha update, relogando e tentando novamente: DbExplorerSP.executeUpdate falhou: Método executeUpdate não encontrado na classe br.com.sankhya.modelcore.facades.DbExplorerSPBean ou não atende a especificação nomeMetodo(ServiceContext)
+20260318101921 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":299,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318101921 - UPDATE HTTP 200 => {"serviceName":"DbExplorerSP.executeUpdate","status":"0","pendingPrinting":"false","transactionId":"C51F75F6D61499ABF95D4ABD4182DC5D","statusMessage":"Método executeUpdate não encontrado na classe br.com.sankhya.modelcore.facades.DbExplorerSPBean ou não atende a especificação nomeMetodo(ServiceContext)"}
+20260318101921 - ERRO na consulta/atualização: DbExplorerSP.executeUpdate falhou: Método executeUpdate não encontrado na classe br.com.sankhya.modelcore.facades.DbExplorerSPBean ou não atende a especificação nomeMetodo(ServiceContext)
+20260318101921 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318102510 - API configurada (disco): https://api.sankhya.com.br / autenticação=token
+20260318102511 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318102514 - CONSULTA HTTP 200 => {"serviceName":"DbExplorerSP.executeQuery","status":"1","pendingPrinting":"false","transactionId":"1F883CB1F36BF94CB03BEE7EE753FC99","responseBody":{"fieldsMetadata":[{"name":"CODPROD","description":"CODPROD","order":1,"userType":"I"},{"name":"NUNOTA","description":"NUNOTA","order":2,"userType":"I"},{"name":"CODBARRA","description":"CODBARRA","order":3,"userType":"S"},{"name":"QTDNEG","description":"QTDNEG","order":4,"userType":"I"},{"name":"CONTROLE","description":"CONTROLE","order":5,"userType":"S"}],"rows":[[1123190,995407,"PL1123190",1,"000001"],[1123190,995417,"PL1123190",1,"000001"]],"burstLimit":false,"timeQuery":"2ms","timeResultSet":"1ms"}}
+20260318102514 - CONSULTA status=1 linhas=2
+20260318102514 - QR Code gerado: 0099540701000001123190000001
+20260318102514 - SUCESSO: impressão enviada
+20260318102514 - UPDATE HTTP 200 => {"serviceName":"DbExplorerSP.executeUpdate","status":"0","pendingPrinting":"false","transactionId":"541C06B1D816FFC62B32DB486C0C31D3","statusMessage":"Método executeUpdate não encontrado na classe br.com.sankhya.modelcore.facades.DbExplorerSPBean ou não atende a especificação nomeMetodo(ServiceContext)"}
+20260318102514 - Falha update, relogando e tentando novamente: DbExplorerSP.executeUpdate falhou: Método executeUpdate não encontrado na classe br.com.sankhya.modelcore.facades.DbExplorerSPBean ou não atende a especificação nomeMetodo(ServiceContext)
+20260318102515 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318102515 - UPDATE HTTP 200 => {"serviceName":"DbExplorerSP.executeUpdate","status":"0","pendingPrinting":"false","transactionId":"D698CB66B9F1BBA794BC67748D05D3B1","statusMessage":"Método executeUpdate não encontrado na classe br.com.sankhya.modelcore.facades.DbExplorerSPBean ou não atende a especificação nomeMetodo(ServiceContext)"}
+20260318102515 - ERRO na consulta/atualização: DbExplorerSP.executeUpdate falhou: Método executeUpdate não encontrado na classe br.com.sankhya.modelcore.facades.DbExplorerSPBean ou não atende a especificação nomeMetodo(ServiceContext)
+20260318102515 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318102933 - API configurada (disco): https://api.sankhya.com.br / autenticação=token
+20260318102934 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318102935 - CONSULTA HTTP 200 => {"serviceName":"DbExplorerSP.executeQuery","status":"1","pendingPrinting":"false","transactionId":"B7A89DA39165AF85C0770337262401CE","responseBody":{"fieldsMetadata":[{"name":"CODPROD","description":"CODPROD","order":1,"userType":"I"},{"name":"NUNOTA","description":"NUNOTA","order":2,"userType":"I"},{"name":"CODBARRA","description":"CODBARRA","order":3,"userType":"S"},{"name":"QTDNEG","description":"QTDNEG","order":4,"userType":"I"},{"name":"CONTROLE","description":"CONTROLE","order":5,"userType":"S"}],"rows":[[1123190,995407,"PL1123190",1,"000001"],[1123190,995417,"PL1123190",1,"000001"]],"burstLimit":false,"timeQuery":"2ms","timeResultSet":"1ms"}}
+20260318102935 - CONSULTA status=1 linhas=2
+20260318102935 - QR Code gerado: 0099540701000001123190000001
+20260318102935 - SUCESSO: impressão enviada
+20260318102935 - UPDATE SQL (início): UPDATE AD_TGWRPLCOMP SET IMPRESSO = 'X' WHERE CODPROD = 1123190 AND CONTROLE = '000001';
+20260318102935 - UPDATE modo=DbExplorerSP.executeUpdate (fallback)
+20260318102935 - UPDATE HTTP 200 => {"serviceName":"DbExplorerSP.executeUpdate","status":"0","pendingPrinting":"false","transactionId":"3C784506A429A2D3D2EF2AB00E66D8EB","statusMessage":"Método executeUpdate não encontrado na classe br.com.sankhya.modelcore.facades.DbExplorerSPBean ou não atende a especificação nomeMetodo(ServiceContext)"}
+20260318102935 - Falha update, relogando e tentando novamente: DbExplorerSP.executeUpdate falhou: Método executeUpdate não encontrado na classe br.com.sankhya.modelcore.facades.DbExplorerSPBean ou não atende a especificação nomeMetodo(ServiceContext)
+20260318102936 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318102936 - UPDATE SQL (início): UPDATE AD_TGWRPLCOMP SET IMPRESSO = 'X' WHERE CODPROD = 1123190 AND CONTROLE = '000001';
+20260318102936 - UPDATE modo=DbExplorerSP.executeUpdate (fallback)
+20260318102936 - UPDATE HTTP 200 => {"serviceName":"DbExplorerSP.executeUpdate","status":"0","pendingPrinting":"false","transactionId":"2F5105A72A3A4E3736F98BF28AEEAB18","statusMessage":"Método executeUpdate não encontrado na classe br.com.sankhya.modelcore.facades.DbExplorerSPBean ou não atende a especificação nomeMetodo(ServiceContext)"}
+20260318102936 - ERRO na consulta/atualização: DbExplorerSP.executeUpdate falhou: Método executeUpdate não encontrado na classe br.com.sankhya.modelcore.facades.DbExplorerSPBean ou não atende a especificação nomeMetodo(ServiceContext)
+20260318102936 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318104848 - API configurada (disco): https://api.sankhya.com.br / autenticação=token
+20260318104849 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318104850 - CONSULTA HTTP 200 => {"serviceName":"DbExplorerSP.executeQuery","status":"1","pendingPrinting":"false","transactionId":"71953737ABD8D7D3607690125E06B150","responseBody":{"fieldsMetadata":[{"name":"CODPROD","description":"CODPROD","order":1,"userType":"I"},{"name":"NUNOTA","description":"NUNOTA","order":2,"userType":"I"},{"name":"CODBARRA","description":"CODBARRA","order":3,"userType":"S"},{"name":"QTDNEG","description":"QTDNEG","order":4,"userType":"I"},{"name":"CONTROLE","description":"CONTROLE","order":5,"userType":"S"}],"rows":[[1123190,995407,"PL1123190",1,"000001"],[1123190,995417,"PL1123190",1,"000001"]],"burstLimit":false,"timeQuery":"2ms","timeResultSet":"1ms"}}
+20260318104850 - CONSULTA status=1 linhas=2
+20260318104850 - QR Code gerado: 0099540701000001123190000001
+20260318104850 - SUCESSO: impressão enviada
+20260318104850 - UPDATE SQL (início): UPDATE AD_TGWRPLCOMP SET IMPRESSO = 'X' WHERE CODPROD = 1123190 AND CONTROLE = '000001';
+20260318104850 - UPDATE modo=CRUD saveRecord (AD_TGWRPLCOMP) impresso=X
+20260318104850 - CRUD saveRecord HTTP 200 => <?xml version="1.0" encoding="UTF-8"?><serviceResponse serviceName="CRUDServiceProvider.saveRecord" status="0" pendingPrinting="false" transactionId="4EEADD4500582958783FB188F506785A"><statusMessage><![CDATA[TuNvIOkgcG9zc+12ZWwgaW5zZXJpciBvIHZhbG9yIE5VTEwgbmEgY29sdW5hICdPUCcsIHRhYmVsYSAnQ0lHRUxfUFJPRC5zYW5raHlhLkFEX1RHV1JQTENPTVAnOyBhIGNvbHVuYSBu428gcGVybWl0ZSBudWxvcy4gRmFsaGEgZW0gSU5TRVJULg==]]></statusMessage></serviceResponse>
+20260318104850 - Falha update, relogando e tentando novamente: CRUDServiceProvider.saveRecord falhou: <![CDATA[TuNvIOkgcG9zc+12ZWwgaW5zZXJpciBvIHZhbG9yIE5VTEwgbmEgY29sdW5hICdPUCcsIHRhYmVsYSAnQ0lHRUxfUFJPRC5zYW5raHlhLkFEX1RHV1JQTENPTVAnOyBhIGNvbHVuYSBu428gcGVybWl0ZSBudWxvcy4gRmFsaGEgZW0gSU5TRVJULg==]]>
+20260318104851 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318104851 - UPDATE SQL (início): UPDATE AD_TGWRPLCOMP SET IMPRESSO = 'X' WHERE CODPROD = 1123190 AND CONTROLE = '000001';
+20260318104851 - UPDATE modo=CRUD saveRecord (AD_TGWRPLCOMP) impresso=X
+20260318104851 - CRUD saveRecord HTTP 200 => <?xml version="1.0" encoding="UTF-8"?><serviceResponse serviceName="CRUDServiceProvider.saveRecord" status="0" pendingPrinting="false" transactionId="0F965F815DD5505DCD86DCE72E7479CC"><statusMessage><![CDATA[TuNvIOkgcG9zc+12ZWwgaW5zZXJpciBvIHZhbG9yIE5VTEwgbmEgY29sdW5hICdPUCcsIHRhYmVsYSAnQ0lHRUxfUFJPRC5zYW5raHlhLkFEX1RHV1JQTENPTVAnOyBhIGNvbHVuYSBu428gcGVybWl0ZSBudWxvcy4gRmFsaGEgZW0gSU5TRVJULg==]]></statusMessage></serviceResponse>
+20260318104851 - ERRO na consulta/atualização: CRUDServiceProvider.saveRecord falhou: <![CDATA[TuNvIOkgcG9zc+12ZWwgaW5zZXJpciBvIHZhbG9yIE5VTEwgbmEgY29sdW5hICdPUCcsIHRhYmVsYSAnQ0lHRUxfUFJPRC5zYW5raHlhLkFEX1RHV1JQTENPTVAnOyBhIGNvbHVuYSBu428gcGVybWl0ZSBudWxvcy4gRmFsaGEgZW0gSU5TRVJULg==]]>
+20260318104851 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318105343 - API configurada (disco): https://api.sankhya.com.br / autenticação=token
+20260318105347 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318105348 - CONSULTA HTTP 200 => {"serviceName":"DbExplorerSP.executeQuery","status":"1","pendingPrinting":"false","transactionId":"6F2FAB93BF9054970D24DD88EF7C092E","responseBody":{"fieldsMetadata":[{"name":"CODPROD","description":"CODPROD","order":1,"userType":"I"},{"name":"NUNOTA","description":"NUNOTA","order":2,"userType":"I"},{"name":"CODBARRA","description":"CODBARRA","order":3,"userType":"S"},{"name":"QTDNEG","description":"QTDNEG","order":4,"userType":"I"},{"name":"CONTROLE","description":"CONTROLE","order":5,"userType":"S"}],"rows":[[1123190,995407,"PL1123190",1,"000001"],[1123190,995417,"PL1123190",1,"000001"]],"burstLimit":false,"timeQuery":"2ms","timeResultSet":"1ms"}}
+20260318105348 - CONSULTA status=1 linhas=2
+20260318105348 - QR Code gerado: 0099540701000001123190000001
+20260318105348 - SUCESSO: impressão enviada
+20260318105348 - UPDATE SQL (início): UPDATE AD_TGWRPLCOMP SET IMPRESSO = 'X' WHERE CODPROD = 1123190 AND CONTROLE = '000001';
+20260318105348 - UPDATE modo=CRUD saveRecord (AD_TGWRPLCOMP) impresso=X
+20260318105348 - CRUD saveRecord HTTP 200 => <?xml version="1.0" encoding="UTF-8"?><serviceResponse serviceName="CRUDServiceProvider.saveRecord" status="0" pendingPrinting="false" transactionId="92857419B8474A8B23ABD1BF524F40A2"><statusMessage><![CDATA[TuNvIOkgcG9zc+12ZWwgaW5zZXJpciBvIHZhbG9yIE5VTEwgbmEgY29sdW5hICdPUCcsIHRhYmVsYSAnQ0lHRUxfUFJPRC5zYW5raHlhLkFEX1RHV1JQTENPTVAnOyBhIGNvbHVuYSBu428gcGVybWl0ZSBudWxvcy4gRmFsaGEgZW0gSU5TRVJULg==]]></statusMessage></serviceResponse>
+20260318105348 - Falha update, relogando e tentando novamente: CRUDServiceProvider.saveRecord falhou: <![CDATA[TuNvIOkgcG9zc+12ZWwgaW5zZXJpciBvIHZhbG9yIE5VTEwgbmEgY29sdW5hICdPUCcsIHRhYmVsYSAnQ0lHRUxfUFJPRC5zYW5raHlhLkFEX1RHV1JQTENPTVAnOyBhIGNvbHVuYSBu428gcGVybWl0ZSBudWxvcy4gRmFsaGEgZW0gSU5TRVJULg==]]>
+20260318105349 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318105349 - UPDATE SQL (início): UPDATE AD_TGWRPLCOMP SET IMPRESSO = 'X' WHERE CODPROD = 1123190 AND CONTROLE = '000001';
+20260318105349 - UPDATE modo=CRUD saveRecord (AD_TGWRPLCOMP) impresso=X
+20260318105349 - CRUD saveRecord HTTP 200 => <?xml version="1.0" encoding="UTF-8"?><serviceResponse serviceName="CRUDServiceProvider.saveRecord" status="0" pendingPrinting="false" transactionId="0DFB86FA08C0F50E98AEE4C1F97E8341"><statusMessage><![CDATA[TuNvIOkgcG9zc+12ZWwgaW5zZXJpciBvIHZhbG9yIE5VTEwgbmEgY29sdW5hICdPUCcsIHRhYmVsYSAnQ0lHRUxfUFJPRC5zYW5raHlhLkFEX1RHV1JQTENPTVAnOyBhIGNvbHVuYSBu428gcGVybWl0ZSBudWxvcy4gRmFsaGEgZW0gSU5TRVJULg==]]></statusMessage></serviceResponse>
+20260318105349 - ERRO na consulta/atualização: CRUDServiceProvider.saveRecord falhou: <![CDATA[TuNvIOkgcG9zc+12ZWwgaW5zZXJpciBvIHZhbG9yIE5VTEwgbmEgY29sdW5hICdPUCcsIHRhYmVsYSAnQ0lHRUxfUFJPRC5zYW5raHlhLkFEX1RHV1JQTENPTVAnOyBhIGNvbHVuYSBu428gcGVybWl0ZSBudWxvcy4gRmFsaGEgZW0gSU5TRVJULg==]]>
+20260318105349 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318105612 - API configurada (disco): https://api.sankhya.com.br / autenticação=token
+20260318105613 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318105614 - CONSULTA HTTP 200 => {"serviceName":"DbExplorerSP.executeQuery","status":"1","pendingPrinting":"false","transactionId":"7E997F7ACD2990346A4E9CF7A6631559","responseBody":{"fieldsMetadata":[{"name":"CODPROD","description":"CODPROD","order":1,"userType":"I"},{"name":"NUNOTA","description":"NUNOTA","order":2,"userType":"I"},{"name":"CODBARRA","description":"CODBARRA","order":3,"userType":"S"},{"name":"QTDNEG","description":"QTDNEG","order":4,"userType":"I"},{"name":"CONTROLE","description":"CONTROLE","order":5,"userType":"S"}],"rows":[[1123190,995407,"PL1123190",1,"000001"],[1123190,995417,"PL1123190",1,"000001"]],"burstLimit":false,"timeQuery":"2ms","timeResultSet":"1ms"}}
+20260318105614 - CONSULTA status=1 linhas=2
+20260318105614 - QR Code gerado: 0099540701000001123190000001
+20260318105614 - SUCESSO: impressão enviada
+20260318105614 - UPDATE SQL (início): UPDATE AD_TGWRPLCOMP SET IMPRESSO = 'X' WHERE CODPROD = 1123190;
+20260318105614 - UPDATE modo=CRUD saveRecord (AD_TGWRPLCOMP) impresso=X
+20260318105614 - CRUD saveRecord HTTP 200 => <?xml version="1.0" encoding="UTF-8"?><serviceResponse serviceName="CRUDServiceProvider.saveRecord" status="0" pendingPrinting="false" transactionId="EADC4DEB0E887F2433DD3EC23FB92D97"><statusMessage><![CDATA[TuNvIOkgcG9zc+12ZWwgaW5zZXJpciBvIHZhbG9yIE5VTEwgbmEgY29sdW5hICdPUCcsIHRhYmVsYSAnQ0lHRUxfUFJPRC5zYW5raHlhLkFEX1RHV1JQTENPTVAnOyBhIGNvbHVuYSBu428gcGVybWl0ZSBudWxvcy4gRmFsaGEgZW0gSU5TRVJULg==]]></statusMessage></serviceResponse>
+20260318105614 - Falha update, relogando e tentando novamente: CRUDServiceProvider.saveRecord falhou: <![CDATA[TuNvIOkgcG9zc+12ZWwgaW5zZXJpciBvIHZhbG9yIE5VTEwgbmEgY29sdW5hICdPUCcsIHRhYmVsYSAnQ0lHRUxfUFJPRC5zYW5raHlhLkFEX1RHV1JQTENPTVAnOyBhIGNvbHVuYSBu428gcGVybWl0ZSBudWxvcy4gRmFsaGEgZW0gSU5TRVJULg==]]>
+20260318105615 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318105615 - UPDATE SQL (início): UPDATE AD_TGWRPLCOMP SET IMPRESSO = 'X' WHERE CODPROD = 1123190;
+20260318105615 - UPDATE modo=CRUD saveRecord (AD_TGWRPLCOMP) impresso=X
+20260318105615 - CRUD saveRecord HTTP 200 => <?xml version="1.0" encoding="UTF-8"?><serviceResponse serviceName="CRUDServiceProvider.saveRecord" status="0" pendingPrinting="false" transactionId="E4B74FC5EEE81B400D4F6C37D975F533"><statusMessage><![CDATA[TuNvIOkgcG9zc+12ZWwgaW5zZXJpciBvIHZhbG9yIE5VTEwgbmEgY29sdW5hICdPUCcsIHRhYmVsYSAnQ0lHRUxfUFJPRC5zYW5raHlhLkFEX1RHV1JQTENPTVAnOyBhIGNvbHVuYSBu428gcGVybWl0ZSBudWxvcy4gRmFsaGEgZW0gSU5TRVJULg==]]></statusMessage></serviceResponse>
+20260318105615 - ERRO na consulta/atualização: CRUDServiceProvider.saveRecord falhou: <![CDATA[TuNvIOkgcG9zc+12ZWwgaW5zZXJpciBvIHZhbG9yIE5VTEwgbmEgY29sdW5hICdPUCcsIHRhYmVsYSAnQ0lHRUxfUFJPRC5zYW5raHlhLkFEX1RHV1JQTENPTVAnOyBhIGNvbHVuYSBu428gcGVybWl0ZSBudWxvcy4gRmFsaGEgZW0gSU5TRVJULg==]]>
+20260318105615 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318105820 - API configurada (disco): https://api.sankhya.com.br / autenticação=token
+20260318105821 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318105822 - CONSULTA HTTP 200 => {"serviceName":"DbExplorerSP.executeQuery","status":"1","pendingPrinting":"false","transactionId":"054BB917E19B3C8DD5D41BC30F8FFF7D","responseBody":{"fieldsMetadata":[{"name":"CODPROD","description":"CODPROD","order":1,"userType":"I"},{"name":"NUNOTA","description":"NUNOTA","order":2,"userType":"I"},{"name":"CODBARRA","description":"CODBARRA","order":3,"userType":"S"},{"name":"QTDNEG","description":"QTDNEG","order":4,"userType":"I"},{"name":"CONTROLE","description":"CONTROLE","order":5,"userType":"S"}],"rows":[[1123190,995407,"PL1123190",1,"000001"],[1123190,995417,"PL1123190",1,"000001"]],"burstLimit":false,"timeQuery":"3ms","timeResultSet":"1ms"}}
+20260318105822 - CONSULTA status=1 linhas=2
+20260318105822 - QR Code gerado: 0099540701000001123190000001
+20260318105822 - SUCESSO: impressão enviada
+20260318105822 - UPDATE SQL (início): UPDATE AD_TGWRPLCOMP SET IMPRESSO = 'X' WHERE CODPROD = 1123190 AND CONTROLE = '000001';
+20260318105822 - UPDATE modo=CRUD saveRecord (AD_TGWRPLCOMP) impresso=X
+20260318105822 - CRUD saveRecord HTTP 200 => <?xml version="1.0" encoding="UTF-8"?><serviceResponse serviceName="CRUDServiceProvider.saveRecord" status="0" pendingPrinting="false" transactionId="AD6D76D8528C344954A4ED5AB622A08E"><statusMessage><![CDATA[VmFsb3IgZGUgZWxlbWVudG8gZGUgUEsgbuNvIGluZm9ybWFkbzogT1A=]]></statusMessage></serviceResponse>
+20260318105822 - Falha update, relogando e tentando novamente: CRUDServiceProvider.saveRecord falhou: Valor de elemento de PK n�o informado: OP
+20260318105822 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318105822 - UPDATE SQL (início): UPDATE AD_TGWRPLCOMP SET IMPRESSO = 'X' WHERE CODPROD = 1123190 AND CONTROLE = '000001';
+20260318105822 - UPDATE modo=CRUD saveRecord (AD_TGWRPLCOMP) impresso=X
+20260318105823 - CRUD saveRecord HTTP 200 => <?xml version="1.0" encoding="UTF-8"?><serviceResponse serviceName="CRUDServiceProvider.saveRecord" status="0" pendingPrinting="false" transactionId="7FBC2E1698E2724F9ED12E690A9238DF"><statusMessage><![CDATA[VmFsb3IgZGUgZWxlbWVudG8gZGUgUEsgbuNvIGluZm9ybWFkbzogT1A=]]></statusMessage></serviceResponse>
+20260318105823 - ERRO na consulta/atualização: CRUDServiceProvider.saveRecord falhou: Valor de elemento de PK n�o informado: OP
+20260318105823 - CONSULTA não realizada ou sem resultados; etiqueta não gerada
+20260318110403 - API configurada (disco): https://api.sankhya.com.br / autenticação=token
+20260318110404 - LOGIN (token) HTTP 200 => {"access_token":"***","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":""}
+20260318110405 - CONSULTA HTTP 200 => {"serviceName":"DbExplorerSP.executeQuery","status":"1","pendingPrinting":"false","transactionId":"3F4E42B5AE51DBF5A7C6FC6DA7E4435D","responseBody":{"fieldsMetadata":[{"name":"CODPROD","description":"CODPROD","order":1,"userType":"I"},{"name":"NUNOTA","description":"NUNOTA","order":2,"userType":"I"},{"name":"CODBARRA","description":"CODBARRA","order":3,"userType":"S"},{"name":"QTDNEG","description":"QTDNEG","order":4,"userType":"I"},{"name":"CONTROLE","description":"CONTROLE","order":5,"userType":"S"},{"name":"OP","description":"OP","order":6,"userType":"I"}],"rows":[[1123190,995407,"PL1123190",1,"000001",196331],[1123190,995417,"PL1123190",1,"000001",196337]],"burstLimit":false,"timeQuery":...
+20260318110405 - CONSULTA status=1 linhas=2
+20260318110405 - QR Code gerado: 0099540701000001123190000001
+20260318110405 - SUCESSO: impressão enviada
+20260318110405 - UPDATE SQL (início): UPDATE AD_TGWRPLCOMP SET IMPRESSO = 'X' WHERE OP = '196331';
+20260318110405 - UPDATE modo=CRUD saveRecord (AD_TGWRPLCOMP) impresso=X
+20260318110405 - CRUD saveRecord HTTP 200 => <?xml version="1.0" encoding="UTF-8"?><serviceResponse serviceName="CRUDServiceProvider.saveRecord" status="1" pendingPrinting="false" transactionId="20613E407FA386AAB117218642B323D4"><responseBody><entities total="1"><entity><OP>196331</OP><CONTROLE>000001</CONTROLE><NUNOTA>995407</NUNOTA><CODPROD>1123190</CODPROD><IMPRESSO>X</IMPRESSO><QUANT>1</QUANT><CODBARRA>PL1123190</CODBARRA></entity></entities></responseBody></serviceResponse>
+20260318110405 - Registro marcado como IMPRESSO='S'
+20260318110405 - QR Code gerado: 0099541701000001123190000001
+20260318110405 - SUCESSO: impressão enviada
+20260318110405 - UPDATE SQL (início): UPDATE AD_TGWRPLCOMP SET IMPRESSO = 'X' WHERE OP = '196337';
+20260318110405 - UPDATE modo=CRUD saveRecord (AD_TGWRPLCOMP) impresso=X
+20260318110405 - CRUD saveRecord HTTP 200 => <?xml version="1.0" encoding="UTF-8"?><serviceResponse serviceName="CRUDServiceProvider.saveRecord" status="1" pendingPrinting="false" transactionId="7F89625BBDF74A51ECDD36690E35F4C3"><responseBody><entities total="1"><entity><OP>196337</OP><CONTROLE>000001</CONTROLE><NUNOTA>995417</NUNOTA><CODPROD>1123190</CODPROD><IMPRESSO>X</IMPRESSO><QUANT>1</QUANT><CODBARRA>PL1123190</CODBARRA></entity></entities></responseBody></serviceResponse>
+20260318110405 - Registro marcado como IMPRESSO='S'

@@ -1,0 +1,67 @@
+USE [SANKHYA_PROD]
+GO
+
+/****** Object:  View [sankhya].[AD_VAPP_SEP_WMS]    Script Date: 10/09/2025 16:05:46 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+-- SELECT TOP 10 * FROM AD_VAPP_OPS_SEP where idiproc = 36573
+ALTER VIEW [sankhya].[AD_VAPP_SEP_WMS] AS 
+
+		SELECT CODAREASEP
+			, NUSEPARACAO
+			, NUTAREFA
+			, SEP.NUNOTA
+			, PAR.RAZAOSOCIAL
+			, (case when SEP.SITUACAO =  0 then 'Aguardando separacao' 
+				    when SEP.SITUACAO =  1 then 'Enviado para separacao'
+				    when SEP.SITUACAO =  2 then 'Aguardando conferencia'
+				    when SEP.SITUACAO =  3 then 'Em processo de conferencia'
+				    when SEP.SITUACAO =  3 then 'Em processo de conferencia'
+				    when SEP.SITUACAO =  4 then 'Conferencia com divergencia' 
+				    when SEP.SITUACAO =  5 then 'Separação Concluida' 
+				    when SEP.SITUACAO >= 6 then 'Concluido'
+				end) as DES_SITUACAO
+
+			-- Número Único
+			, CASE 
+				WHEN CHARINDEX('Nro. Único:', AD_OBSFORVEN) > 0 
+				  AND CHARINDEX('Cód. Parc.', AD_OBSFORVEN) > 0 THEN
+					SUBSTRING(
+						AD_OBSFORVEN,
+						CHARINDEX('Nro. Único:', AD_OBSFORVEN) + LEN('Nro. Único: '),
+						CHARINDEX('Cód. Parc.', AD_OBSFORVEN) - CHARINDEX('Nro. Único:', AD_OBSFORVEN) - LEN('Nro. Único: ')
+					)
+				ELSE NULL
+			END AS NumeroUnico,
+
+			-- CodClie
+			CASE 
+				WHEN CHARINDEX('Cód. Parc.:', AD_OBSFORVEN) > 0 
+				  AND CHARINDEX('para separação', AD_OBSFORVEN) > 0 THEN
+					SUBSTRING(
+						AD_OBSFORVEN,
+						CHARINDEX('Cód. Parc.:', AD_OBSFORVEN) + LEN('Cód. Parc.: '),
+						CHARINDEX('para separação', AD_OBSFORVEN) - CHARINDEX('Cód. Parc.:', AD_OBSFORVEN) - LEN('Cód. Parc.: ')
+					)
+				ELSE NULL
+			END AS CodClie
+		FROM TGWSEP SEP
+			JOIN TGFCAB CAB ON CAB.NUNOTA  = SEP.NUNOTA
+			JOIN TGFPAR PAR ON PAR.CODPARC = CAB.CODPARC
+
+
+		WHERE SEP.SITUACAO IN (0,1)
+		--AND SEP.CODAREASEP IN  (SELECT CODAREASEP FROM TGWUAS where CODUSUSEP = 3)
+		AND SEP.DTSEPARACAO >= CAST(CAST(GETDATE() -30 AS DATE) AS DATETIME)
+
+
+
+;
+
+GO
+
+

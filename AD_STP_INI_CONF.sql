@@ -1,0 +1,145 @@
+USE [CIGEL_PROD]
+GO
+/****** Object:  StoredProcedure [sankhya].[AD_STP_EXEC_CONF]    Script Date: 17/12/2025 08:19:02 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- =============================================
+-- Autor: Iranildo Cavalcante 
+-- Date.: 26/10/2021
+-- Ref..: Após Separação no coleto o Algoritmo faz alimenta os dados da Conferencia.
+-- Reunião definido por Diretoria
+-- =============================================
+-- EXEC AD_STP_EXEC_CONF @NUTAREFA, @NUSEPARACAO
+ALTER PROCEDURE [sankhya].[AD_STP_EXEC_CONF] (@NUTAR INT, @NUSEP INT)
+AS
+BEGIN
+DECLARE @MSG CHAR(200)
+	, @ERRMSG CHAR(200)
+	, @SOLICITANTE CHAR(10)
+	, @NUCONF INT = 0
+	, @CODUSU INT = 0
+	, @CODENDDOCA INT = 0
+
+	SET @CODUSU = SANKHYA.STP_GET_CODUSULOGADO()
+
+	-- pega endereço do doca para liberar 
+	SELECT @CODENDDOCA = CODENDDOCA
+	FROM TGWSEP
+	WHERE NUSEPARACAO = @NUSEP
+
+	-- ***
+	-- inserir na TGWCON conferencia
+	-- ***
+    INSERT INTO TGWCON (NUCONFERENCIA,SITUACAO,CODUSU,DHINICIOCONF,TIPCONF,DESTFINAL) 
+	(SELECT ULTCOD+1 AS NUCONF
+		, 'E' AS SIT
+		, @CODUSU
+		, GETDATE() 
+		, 'E'
+		, 'N'
+
+	FROM TGFNUM (nolock)
+	WHERE CODEMP = 1 AND 
+		 ARQUIVO = 'TGWCON' 
+	)
+
+
+
+	-- ***
+	-- atualizar o Ultimo Numero da Conferencia
+	-- ***
+	SELECT @NUCONF = ULTCOD+1 FROM TGFNUM (nolock) WHERE CODEMP = 1 AND ARQUIVO = 'TGWCON' 
+	UPDATE TGFNUM SET ULTCOD = @NUCONF  WHERE CODEMP = 1 AND ARQUIVO = 'TGWCON' 
+
+
+
+	-- ***
+	-- atualiza o Numero,Status,CodUsu, Situação da Conferencia na SEPARAÇÃO
+	-- ***
+	UPDATE TGWSEP SET NUCONFERENCIA = @NUCONF
+		, STATUSCONF = 0
+		, CODUSU = @CODUSU
+		, SITUACAO = 3 
+
+	WHERE NUSEPARACAO = @NUSEP
+		AND NUTAREFA = @NUTAR
+
+
+
+	-- ***
+	-- inserir os item na Conferencia	
+	-- ***
+	INSERT INTO TGWCOI (NUCONFERENCIA,CODPROD,CODBARRA,SEQUENCIA,QTDECONF,RECONTAGEM,ACEITARDIF,QTDEDIF,IGNORAR,TIPOVOLUME,CODVOLUME,CODUSU,DHALTER,QTDAVARIA,QTDPECAS)
+	SELECT SEP.NUCONFERENCIA
+		, ITT.CODPROD
+		, PRO.REFERENCIA
+		, ITT.SEQUENCIA
+		, ITT.QTDDEST
+		, 'N'
+		, 'N'
+		, 0
+		, 'N'
+		, 'N'
+		, 0
+		, @CODUSU -- CODUSUARIO
+		, GETDATE()
+		, 0
+		, 0
+
+	FROM TGWITT ITT  (nolock) 
+		JOIN TGFPRO PRO ON PRO.CODPROD = ITT.CODPROD
+		JOIN TGWSEP SEP ON SEP.NUTAREFA = ITT.NUTAREFA AND ISNULL(SEP.NUNOTA,0) <> 0
+		JOIN TGWEND EN ON EN.CODEND = ITT.CODENDDESTINO 
+
+	WHERE SEP.NUTAREFA = @NUTAR
+		AND SEP.NUSEPARACAO = @NUSEP	
+		AND SEP.SITUACAO = 3
+
+
+
+	-- ***
+	-- se conferencia ficar ok finaliza a conferencia.
+	-- ***
+	IF not exists( SELECT 1	FROM TGWITT ITT  (nolock)
+								JOIN TGFPRO PRO ON PRO.CODPROD  = ITT.CODPROD
+								JOIN TGWSEP SEP ON SEP.NUTAREFA = ITT.NUTAREFA AND SEP.SITUACAO = 3
+								JOIN TGWEND EN  ON EN.CODEND    = ITT.CODENDDESTINO 
+						   LEFT JOIN TGWCOI COI ON COI.CODPROD  = ITT.CODPROD AND COI.SEQUENCIA = ITT.SEQUENCIA AND COI.NUCONFERENCIA = SEP.NUCONFERENCIA
+							WHERE SEP.NUTAREFA = @NUTAR 
+								AND SEP.NUSEPARACAO = @NUSEP
+								AND ISNULL(SEP.NUNOTA,0) <> 0
+								AND ITT.SITUACAO <> 'C'
+								AND ITT.QTDORIG - ISNULL(COI.QTDECONF,0) <> 0)
+							 
+			BEGIN
+				UPDATE TGWCON 
+					SET DHFINALCONF = GETDATE()
+					, SITUACAO = 'F' 
+				WHERE NUCONFERENCIA = @NUCONF
+
+				UPDATE TGWSEP 
+					SET SITUACAO = '6' 
+					, OBSERVACAO = 'Conferência execultada por Algoritmo - "AD_STP_CONF_SEP_INI".'
+				WHERE NUCONFERENCIA = @NUCONF 
+					AND NUSEPARACAO = @NUSEP
+
+				UPDATE TGWEST 
+					SET ESTOQUE = 0
+					, ESTOQUEVOLPAD = 0 
+				WHERE CODEND = @CODENDDOCA
+					AND ESTOQUE <> 0
+
+			END 
+
+
+	-- select * from TGWCOI where NUCONFERENCIA = 932
+	-- select * from TGWCON where NUCONFERENCIA = 932
+	-- select * from TGWSEP WHERE NUSEPARACAO = 719
+
+
+
+
+
+END;
